@@ -61,11 +61,11 @@ export const site = {
   work: [
     {
       title: "Inmap Fiberdocs",
-      image: "/work/fiberdocs.svg",
+      image: "/work/fiberdocs.jpg",
       category: "IXC Soft",
       year: "2020—2026",
       desc: "De desenvolvedor a tech lead em 6 anos. Documentação e projeto de redes de fibra óptica para provedores de internet: mapa da rede, caixas, cabos e conexões, na web e no app.",
-      metric: "3× melhor software de redes · RTI",
+      metric: "3× campeão · Marcas de Destaque RTI",
       hue: 210,
       url: "https://wiki-erp.ixcsoft.com.br/documentacao/menu-sistema/inmap/fiberdocs/introducao-ao-fiberdocs",
     },
