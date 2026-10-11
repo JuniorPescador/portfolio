@@ -40,10 +40,13 @@ function Card({ p, i }: { p: Project; i: number }) {
   return (
     <article
       ref={ref}
-      data-cursor="abrir"
+      data-cursor={p.url ? "abrir" : undefined}
       className="work-card group relative flex aspect-[4/5] w-[82vw] shrink-0 flex-col justify-between overflow-hidden rounded-3xl border border-line bg-ink-2 p-6 [transform-style:preserve-3d] sm:w-[60vw] md:aspect-[4/5] md:h-[58vh] md:w-auto md:p-8"
       style={{ perspective: 1000 }}
     >
+      {p.url && (
+        <a href={p.url} target="_blank" rel="noreferrer" className="absolute inset-0 z-10" aria-label={`Abrir ${p.title}`} />
+      )}
       {/* generative cover */}
       <div
         className="absolute inset-0 opacity-70 transition-opacity duration-700 group-hover:opacity-100"
@@ -69,7 +72,7 @@ function Card({ p, i }: { p: Project; i: number }) {
         <span className="mb-4 inline-block rounded-full border border-white/15 bg-black/30 px-3 py-1 font-mono text-[10px] uppercase tracking-wider text-fg/80 backdrop-blur">
           {p.metric}
         </span>
-        <h3 className="text-[clamp(3rem,6vw,6rem)] font-medium leading-none tracking-[-0.06em]">{p.title}</h3>
+        <h3 className="text-[clamp(2.6rem,12vw,4rem)] font-medium leading-none tracking-[-0.06em] md:text-[7vh]">{p.title}</h3>
         <p className="mt-2 font-serif text-xl italic text-fg/70">{p.category}</p>
         <p className="mt-4 max-w-xs text-sm text-fg/60">{p.desc}</p>
       </div>
@@ -130,9 +133,9 @@ export function Work() {
         ))}
         <div className="flex w-[60vw] shrink-0 items-center justify-center md:w-[28vw]">
           <p className="text-center font-serif text-3xl italic text-mute">
-            e mais <span className="text-fg">30+</span>
+            e outros
             <br />
-            em produção.
+            <span className="text-fg">em produção.</span>
           </p>
         </div>
       </div>

@@ -1,10 +1,11 @@
 ---
 uid: feat-001
-status: open
+status: in-progress
 priority: high
 scheduled: 2026-10-10
 pomodoros: 0
 createdBy: JuniorPescador
+firstStartedAt: 2026-10-10T23:07:09.218150Z
 tags:
 - task
 - feat

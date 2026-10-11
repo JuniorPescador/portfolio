@@ -56,38 +56,57 @@ export const site = {
 
   work: [
     {
-      title: "Atlas",
-      category: "Agente de atendimento",
+      title: "FiberDocs",
+      category: "inMap · IXC Soft",
+      year: "2021—2024",
+      desc: "Documentação e projeto de redes de fibra óptica para provedores de internet: mapa da rede, caixas, cabos e conexões entre cada elemento, na web e no app.",
+      metric: "3× melhor software de redes · RTI",
+      hue: 210,
+      url: "https://wiki-erp.ixcsoft.com.br/documentacao/menu-sistema/inmap/fiberdocs/introducao-ao-fiberdocs",
+    },
+    {
+      title: "Agentes",
+      category: "Funcionários de IA no WhatsApp",
       year: "2026",
-      desc: "Agente omnichannel que resolve 72% dos tickets sem humano.",
-      metric: "−72% tickets",
+      desc: "SaaS que vende agentes de IA prontos para empresas. Cada agente roda sobre um núcleo comum: número próprio, cobrança, painel e custo medido por ação.",
+      metric: "Em produção",
       hue: 265,
+      url: "https://agentes.presenzasolucoes.com",
     },
     {
-      title: "Lumen",
-      category: "RAG corporativo",
-      year: "2025",
-      desc: "Busca semântica sobre 2M de documentos jurídicos com citação.",
-      metric: "2M docs",
-      hue: 190,
+      title: "Trecho",
+      category: "Torre de controle para frotas",
+      year: "2026",
+      desc: "Radar de fretes, alocação da frota, app do motorista com GPS e foto do canhoto, e lucro real por viagem para donos de caminhão.",
+      metric: "Web + app mobile",
+      hue: 30,
     },
     {
-      title: "Forge",
-      category: "Automação de backoffice",
-      year: "2025",
-      desc: "Pipeline que lê notas fiscais, valida e lança no ERP sozinho.",
-      metric: "−40h/semana",
-      hue: 320,
+      title: "Jornal IA",
+      category: "Curadoria diária com LLM",
+      year: "2026",
+      desc: "Lê ~30 fontes toda madrugada, filtra e monta a edição do dia com IA. O modelo só escolhe IDs, então não inventa links.",
+      metric: "Todo dia às 05:00",
+      hue: 160,
+      url: "https://jornal.presenzasolucoes.com/",
     },
     {
-      title: "Pulse",
-      category: "SaaS de analytics com IA",
-      year: "2024",
-      desc: "Dashboards que explicam os números em linguagem natural.",
-      metric: "8k usuários",
-      hue: 150,
+      title: "Exact",
+      category: "MES para indústria de aço",
+      year: "2026",
+      desc: "Sistema de chão de fábrica que substitui software legado módulo a módulo. IA converte desenhos PDF/DXF em programas de máquina.",
+      metric: "Rodando na fábrica",
+      hue: 340,
     },
-  ],
+  ] as {
+    title: string;
+    category: string;
+    year: string;
+    desc: string;
+    metric: string;
+    hue: number;
+    url?: string;
+  }[],
 
   stack: [
     "TypeScript",
