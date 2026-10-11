@@ -115,3 +115,10 @@ body {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* extra room for serif-italic descenders (f, p, g) inside reveal masks */
+.mask-deep {
+  padding-bottom: 0.28em;
+  margin-bottom: -0.28em;
+  padding-right: 0.08em;
+}

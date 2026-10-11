@@ -38,7 +38,7 @@ export function Contact() {
 
   const split = (t: string, extra = "") =>
     t.split(" ").map((word, w, words) => (
-      <span key={w} className="inline-block whitespace-nowrap">
+      <span key={w} className={`inline-block whitespace-nowrap ${extra && w < words.length - 1 ? "mr-[0.12em]" : ""}`}>
         {word.split("").map((c, i) => (
           <span key={i} className={`ct-char inline-block ${extra}`} style={extra ? { animationDelay: `${-(w * 6 + i) * 0.45}s` } : undefined}>
             {c}
@@ -54,8 +54,8 @@ export function Contact() {
         <p className="ct-fade mb-8 font-mono text-xs uppercase tracking-[0.25em] text-mute">05 — Contato</p>
         <h2 className="ct-title text-[clamp(3.4rem,13vw,14rem)] font-medium leading-[0.85] tracking-[-0.06em]">
           <span className="mask">{split("Vamos construir")}</span>
-          <span className="mask font-serif font-normal italic">
-            {split("o futuro?", "text-gradient pr-[0.04em]")}
+          <span className="mask mask-deep font-serif font-normal italic">
+            {split("o futuro?", "text-gradient -mx-[0.1em] -mb-[0.3em] px-[0.1em] pb-[0.3em]")}
           </span>
         </h2>
 
