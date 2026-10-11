@@ -8,7 +8,7 @@ export const site = {
   role: "AI Engineer",
   location: "Brasil",
   timezone: "America/Sao_Paulo",
-  email: "contato@juniorpescador.dev",
+  email: "ltdapescador@gmail.com",
   available: true,
 
   hero: {
@@ -128,8 +128,7 @@ export const site = {
 
   socials: [
     { label: "GitHub", href: "https://github.com/JuniorPescador" },
-    { label: "LinkedIn", href: "https://linkedin.com/in/" },
-    { label: "X", href: "https://x.com/" },
+    { label: "LinkedIn", href: "https://www.linkedin.com/in/junior-pescador-171764133" },
   ],
 } as const;
 
