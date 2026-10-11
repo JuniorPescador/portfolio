@@ -60,8 +60,8 @@ export const site = {
 
   work: [
     {
-      title: "Fiberdocs",
-      category: "inMap · IXC Soft",
+      title: "Inmap Fiberdocs",
+      category: "IXC Soft",
       year: "2020—2026",
       desc: "De desenvolvedor a tech lead em 6 anos. Documentação e projeto de redes de fibra óptica para provedores de internet: mapa da rede, caixas, cabos e conexões, na web e no app.",
       metric: "3× melhor software de redes · RTI",
