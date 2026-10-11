@@ -10,9 +10,14 @@ import { scrollToHash } from "./Nav";
 function Chars({ text, className = "", charClassName = "" }: { text: string; className?: string; charClassName?: string }) {
   return (
     <span className={className} aria-label={text}>
-      {text.split("").map((c, i) => (
-        <span key={i} className={`hero-char inline-block will-change-transform ${charClassName}`} style={charClassName ? { animationDelay: `${-i * 0.45}s` } : undefined} aria-hidden>
-          {c === " " ? " " : c}
+      {text.split(" ").map((word, w, words) => (
+        <span key={w} className="inline-block whitespace-nowrap" aria-hidden>
+          {word.split("").map((c, i) => (
+            <span key={i} className={`hero-char inline-block will-change-transform ${charClassName}`} style={charClassName ? { animationDelay: `${-(w * 6 + i) * 0.45}s` } : undefined}>
+              {c}
+            </span>
+          ))}
+          {w < words.length - 1 && "\u00A0"}
         </span>
       ))}
     </span>
@@ -45,24 +50,24 @@ export function Hero() {
   const [l1, l2, l3] = site.hero.lines;
 
   return (
-    <section id="top" ref={root} className="relative flex min-h-[100svh] flex-col justify-end px-5 pb-10 pt-32 md:px-10 md:pb-14">
+    <section id="top" ref={root} className="relative flex min-h-[100svh] flex-col justify-end px-5 pb-8 pt-28 md:px-10 md:pb-14 md:pt-32">
       <div className="hero-inner">
-        <p className="hero-fade mb-8 flex items-center gap-3 font-mono text-xs uppercase tracking-[0.25em] text-mute opacity-0">
+        <p className="hero-fade mb-5 md:mb-8 flex items-center gap-3 font-mono text-xs uppercase tracking-[0.25em] text-mute opacity-0">
           <span className="h-px w-8 bg-gradient-to-r from-violet to-cyan" />
           {site.hero.kicker}
         </p>
 
         <h1 className="text-[clamp(3.2rem,11vw,11.5rem)] font-medium leading-[0.86] tracking-[-0.055em]">
           <span className="mask"><Chars text={l1} /></span>
-          <span className="mask"><Chars text={l2} className="text-mute/70" /></span>
+          <span className="mask"><Chars text={l2} className="text-mute" /></span>
           <span className="mask pr-4">
             <Chars text={l3} className="font-serif italic font-normal tracking-[-0.03em]" charClassName="text-gradient pr-[0.04em]" />
           </span>
         </h1>
 
-        <div className="hero-line mt-10 h-px w-full origin-left bg-line" />
+        <div className="hero-line mt-6 md:mt-10 h-px w-full origin-left bg-line" />
 
-        <div className="mt-8 flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
+        <div className="mt-6 flex flex-col gap-6 md:mt-8 md:gap-8 md:flex-row md:items-end md:justify-between">
           <p className="hero-fade max-w-md text-balance text-base leading-relaxed text-mute opacity-0 md:text-lg">{site.hero.sub}</p>
 
           <div className="hero-fade flex items-center gap-4 opacity-0">

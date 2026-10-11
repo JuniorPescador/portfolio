@@ -46,10 +46,10 @@ export function Manifesto() {
   }, []);
 
   return (
-    <section ref={root} className="relative px-5 py-32 md:px-10 md:py-48">
+    <section ref={root} className="relative px-5 py-20 md:px-10 md:py-48">
       <SectionLabel index="01">Manifesto</SectionLabel>
 
-      <p className="mf-text mt-12 max-w-6xl text-[clamp(1.8rem,4.6vw,4.4rem)] font-medium leading-[1.08] tracking-[-0.035em]">
+      <p className="mf-text mt-8 md:mt-12 max-w-6xl text-[clamp(1.8rem,4.6vw,4.4rem)] font-medium leading-[1.08] tracking-[-0.035em]">
         {site.manifesto.split(" ").map((w, i) => (
           <span key={i} className={`mf-word inline-block pr-[0.25em] ${ACCENT.has(w) ? "font-serif font-normal italic text-gradient" : ""}`}>
             {w}
@@ -57,7 +57,7 @@ export function Manifesto() {
         ))}
       </p>
 
-      <div className="stats mt-24 grid grid-cols-2 border-t border-line md:mt-36 md:grid-cols-4">
+      <div className="stats mt-14 grid grid-cols-2 border-t border-line md:mt-36 md:grid-cols-4">
         {site.stats.map((s, i) => (
           <div key={s.label} className={`stat py-8 md:py-10 ${i % 2 === 1 ? "pl-6" : ""} ${i > 0 ? "md:border-l md:border-line md:pl-8" : ""}`}>
             <div className="flex items-baseline text-[clamp(3rem,7vw,6.5rem)] font-medium leading-none tracking-[-0.05em]">

@@ -73,8 +73,8 @@ function Card({ p, i }: { p: Project; i: number }) {
           {p.metric}
         </span>
         <h3 className="text-[clamp(2.6rem,12vw,4rem)] font-medium leading-none tracking-[-0.06em] md:text-[7vh]">{p.title}</h3>
-        <p className="mt-2 font-serif text-xl italic text-fg/70">{p.category}</p>
-        <p className="mt-4 max-w-xs text-sm text-fg/60">{p.desc}</p>
+        <p className="mt-2 font-serif text-xl italic text-fg/85">{p.category}</p>
+        <p className="mt-4 max-w-xs text-sm text-fg/80">{p.desc}</p>
       </div>
     </article>
   );
@@ -112,8 +112,8 @@ export function Work() {
   }, []);
 
   return (
-    <section id="projetos" ref={root} className="relative overflow-hidden py-24 md:flex md:h-screen md:flex-col md:justify-center md:pb-0 md:pt-16">
-      <div className="mb-12 flex items-end justify-between px-5 md:mb-14 md:px-10">
+    <section id="projetos" ref={root} className="relative overflow-hidden py-16 md:flex md:h-screen md:flex-col md:justify-center md:pb-0 md:pt-16">
+      <div className="mb-8 flex items-end justify-between px-5 md:mb-14 md:px-10">
         <div>
           <SectionLabel index="03">Projetos selecionados</SectionLabel>
           <h2 className="mt-6 text-[clamp(2.4rem,5vw,5rem)] font-medium leading-[0.9] tracking-[-0.05em]">

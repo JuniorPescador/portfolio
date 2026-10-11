@@ -37,14 +37,19 @@ export function Contact() {
   };
 
   const split = (t: string, extra = "") =>
-    t.split("").map((c, i) => (
-      <span key={i} className={`ct-char inline-block ${extra}`} style={extra ? { animationDelay: `${-i * 0.45}s` } : undefined}>
-        {c === " " ? "\u00A0" : c}
+    t.split(" ").map((word, w, words) => (
+      <span key={w} className="inline-block whitespace-nowrap">
+        {word.split("").map((c, i) => (
+          <span key={i} className={`ct-char inline-block ${extra}`} style={extra ? { animationDelay: `${-(w * 6 + i) * 0.45}s` } : undefined}>
+            {c}
+          </span>
+        ))}
+        {w < words.length - 1 && "\u00A0"}
       </span>
     ));
 
   return (
-    <section id="contato" ref={root} className="relative flex min-h-[100svh] flex-col justify-between px-5 pb-8 pt-32 md:px-10">
+    <section id="contato" ref={root} className="relative flex flex-col justify-between px-5 pb-8 pt-20 md:min-h-[100svh] md:px-10 md:pt-32">
       <div className="flex flex-1 flex-col items-center justify-center text-center">
         <p className="ct-fade mb-8 font-mono text-xs uppercase tracking-[0.25em] text-mute">05 — Contato</p>
         <h2 className="ct-title text-[clamp(3.4rem,13vw,14rem)] font-medium leading-[0.85] tracking-[-0.06em]">
@@ -54,7 +59,7 @@ export function Contact() {
           </span>
         </h2>
 
-        <div className="ct-fade mt-14 flex flex-col items-center gap-5 sm:flex-row">
+        <div className="ct-fade mt-10 md:mt-14 flex flex-col items-center gap-5 sm:flex-row">
           <Magnetic strength={0.5}>
             <a
               href={`https://wa.me/${site.whatsapp.number}?text=${encodeURIComponent(site.whatsapp.message)}`}
@@ -74,7 +79,7 @@ export function Contact() {
         </div>
       </div>
 
-      <footer className="ct-fade mt-20 flex flex-col gap-6 border-t border-line pt-6 font-mono text-[11px] uppercase tracking-[0.15em] text-mute md:flex-row md:items-center md:justify-between">
+      <footer className="ct-fade mt-16 md:mt-20 flex flex-col gap-6 border-t border-line pt-6 font-mono text-[11px] uppercase tracking-[0.15em] text-mute md:flex-row md:items-center md:justify-between">
         <span>© {new Date().getFullYear()} {site.name}. Feito com código e café.</span>
         <div className="flex gap-6">
           {site.socials.map((s) => (

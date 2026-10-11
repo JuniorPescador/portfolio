@@ -26,7 +26,7 @@ export function Services() {
   }, []);
 
   return (
-    <section id="servicos" ref={root} className="relative px-5 py-32 md:px-10 md:py-40">
+    <section id="servicos" ref={root} className="relative px-5 py-16 md:px-10 md:py-40">
       <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
         <div>
           <SectionLabel index="02">Serviços</SectionLabel>
@@ -46,7 +46,7 @@ export function Services() {
         <p className="max-w-sm text-mute">Da estratégia ao deploy. Eu desenho a arquitetura, escrevo o código e coloco no ar — com métricas pra provar o resultado.</p>
       </div>
 
-      <div className="svc-list mt-20 border-t border-line" onMouseLeave={() => setActive(null)}>
+      <div className="svc-list mt-12 md:mt-20 border-t border-line" onMouseLeave={() => setActive(null)}>
         {site.services.map((s, i) => {
           const on = active === i;
           return (
@@ -61,7 +61,7 @@ export function Services() {
                 className="absolute inset-0 origin-bottom bg-gradient-to-r from-violet/15 via-cyan/10 to-transparent transition-transform duration-700 ease-out-expo"
                 style={{ transform: on ? "scaleY(1)" : "scaleY(0)" }}
               />
-              <div className="relative grid grid-cols-12 items-center gap-4 py-8 md:py-10">
+              <div className="relative grid grid-cols-12 items-center gap-3 py-6 md:gap-4 md:py-10">
                 <span className="col-span-2 font-mono text-xs text-mute md:col-span-1">{s.id}</span>
                 <h3
                   className="col-span-10 text-[clamp(1.6rem,4vw,3.6rem)] font-medium tracking-[-0.04em] transition-transform duration-700 ease-out-expo md:col-span-5"
@@ -71,7 +71,7 @@ export function Services() {
                 </h3>
                 <p
                   className="col-span-12 text-mute transition-all duration-700 ease-out-expo md:col-span-4"
-                  style={{ opacity: on ? 1 : 0.5 }}
+                  style={{ opacity: on ? 1 : 0.75 }}
                 >
                   {s.desc}
                 </p>

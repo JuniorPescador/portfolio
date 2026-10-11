@@ -39,8 +39,8 @@ export function Stack() {
 
   const half = Math.ceil(site.stack.length / 2);
   return (
-    <section ref={root} className="relative overflow-hidden border-y border-line bg-ink/40 py-16 backdrop-blur-sm md:py-24">
-      <p className="mb-10 px-5 font-mono text-xs uppercase tracking-[0.25em] text-mute md:px-10">
+    <section ref={root} className="relative overflow-hidden border-y border-line bg-ink/40 py-12 backdrop-blur-sm md:py-24">
+      <p className="mb-6 md:mb-10 px-5 font-mono text-xs uppercase tracking-[0.25em] text-mute md:px-10">
         <span className="text-fg">04</span> — Ferramentas do dia a dia
       </p>
       <div className="stack-rows flex flex-col gap-4">

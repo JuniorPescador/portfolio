@@ -159,12 +159,20 @@ export function NeuralSphere() {
         scale = THREE.MathUtils.lerp(0.8, 1.15, k);
       }
     } else {
-      y = THREE.MathUtils.lerp(0.6, 0, Math.min(s * 4, 1));
-      scale = 0.72;
+      // phones: sit above the headline in the hero, then drift to center behind content
+      y = THREE.MathUtils.lerp(1.45, 0, Math.min(s * 6, 1));
+      scale = THREE.MathUtils.lerp(0.62, 0.8, Math.min(s * 6, 1));
     }
 
     // dim while reading content, full strength on hero and contact
-    const focus = s < 0.1 ? 1 : s > 0.88 ? 1 : s < 0.16 ? 1 - ((s - 0.1) / 0.06) * 0.6 : s > 0.82 ? 0.4 + ((s - 0.82) / 0.06) * 0.6 : 0.4;
+    const low = isMobile ? 0.22 : 0.35;
+    const high = isMobile ? 0.55 : 1;
+    const focus =
+      s < 0.1 ? 1
+      : s > 0.88 ? high
+      : s < 0.16 ? 1 - ((s - 0.1) / 0.06) * (1 - low)
+      : s > 0.82 ? low + ((s - 0.82) / 0.06) * (high - low)
+      : low;
     dim.current = THREE.MathUtils.damp(dim.current, focus, 4, dt);
     gl.domElement.style.opacity = dim.current.toFixed(3);
 
