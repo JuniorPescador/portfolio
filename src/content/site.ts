@@ -1,11 +1,10 @@
-// Single source of truth for every text on the site.
-// Replace the placeholders below with your real data.
+// Single source of truth for every text on the site (also feeds SEO, JSON-LD and /llms.txt).
 
 export const site = {
   name: "Junior Pescador",
   firstName: "Junior",
   lastName: "Pescador",
-  role: "AI Engineer",
+  role: "Engenheiro de IA",
   location: "Brasil",
   timezone: "America/Sao_Paulo",
   email: "ltdapescador@gmail.com",
@@ -14,6 +13,24 @@ export const site = {
     message: "Oi Junior! Vi seu portfólio e quero conversar sobre um projeto.",
   },
   available: true,
+
+  seo: {
+    title: "Junior Pescador — Engenheiro de IA | Agentes e automação com IA para empresas",
+    description:
+      "Junior Pescador é engenheiro de IA com 6 anos de experiência. Desenvolve agentes de IA, RAG, automações e produtos com IA em produção para empresas no Brasil.",
+    keywords: [
+      "engenheiro de IA",
+      "desenvolvedor de IA",
+      "agentes de IA para empresas",
+      "automação com IA",
+      "consultor de inteligência artificial",
+      "RAG",
+      "agente de IA no WhatsApp",
+      "desenvolvedor full-stack",
+      "tech lead",
+      "Junior Pescador",
+    ],
+  },
 
   hero: {
     kicker: "Engenharia de IA para empresas",
@@ -134,6 +151,33 @@ export const site = {
     "AWS",
     "Railway",
     "Three.js",
+  ],
+
+  faq: [
+    {
+      q: "Quem é Junior Pescador?",
+      a: "Junior Pescador é engenheiro de IA e desenvolvedor de software com 6 anos de experiência. Foi de desenvolvedor a tech lead no Inmap Fiberdocs, da IXC Soft, e hoje cria soluções com IA para empresas.",
+    },
+    {
+      q: "Que tipo de solução com IA você desenvolve?",
+      a: "Agentes de IA que executam tarefas de ponta a ponta, RAG (busca em documentos com citação da fonte), automações inteligentes de processos e produtos SaaS com IA, do protótipo à produção.",
+    },
+    {
+      q: "Você cria agentes de IA para WhatsApp?",
+      a: "Sim. O projeto Agentes, em produção, vende funcionários de IA que trabalham pelo WhatsApp, com número próprio por agente, cobrança, painel e custo medido por ação.",
+    },
+    {
+      q: "Quais projetos você já entregou?",
+      a: "Entre os principais: Inmap Fiberdocs (documentação de redes de fibra óptica, 3× campeão na pesquisa Marcas de Destaque da RTI), Agentes (funcionários de IA no WhatsApp), Trecho (gestão de frotas de caminhões), Jornal IA (curadoria diária de notícias com LLM) e um MES para a indústria do aço.",
+    },
+    {
+      q: "Com quais tecnologias você trabalha?",
+      a: "TypeScript, Python, Next.js, React, Node.js, modelos da OpenAI e da Anthropic, LangGraph, PostgreSQL com pgvector, Redis, Docker, AWS e Railway.",
+    },
+    {
+      q: "Como contratar ou falar com você?",
+      a: "Pelo WhatsApp (54) 99955-0395 ou pelo e-mail ltdapescador@gmail.com.",
+    },
   ],
 
   socials: [

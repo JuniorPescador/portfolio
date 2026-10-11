@@ -9,9 +9,9 @@ import { scrollToHash } from "./Nav";
 
 function Chars({ text, className = "", charClassName = "" }: { text: string; className?: string; charClassName?: string }) {
   return (
-    <span className={className} aria-label={text}>
+    <span className={className}>
       {text.split(" ").map((word, w, words) => (
-        <span key={w} className={`inline-block whitespace-nowrap ${charClassName && w < words.length - 1 ? "mr-[0.12em]" : ""}`} aria-hidden>
+        <span key={w} className={`inline-block whitespace-nowrap ${charClassName && w < words.length - 1 ? "mr-[0.12em]" : ""}`}>
           {word.split("").map((c, i) => (
             <span key={i} className={`hero-char inline-block will-change-transform ${charClassName}`} style={charClassName ? { animationDelay: `${-(w * 6 + i) * 0.45}s` } : undefined}>
               {c}
@@ -58,8 +58,9 @@ export function Hero() {
         </p>
 
         <h1 className="text-[clamp(3.2rem,11vw,11.5rem)] font-medium leading-[0.86] tracking-[-0.055em]">
-          <span className="mask"><Chars text={l1} /></span>
-          <span className="mask"><Chars text={l2} className="text-mute" /></span>
+          <span className="sr-only">{site.name}, {site.role}: </span>
+          <span className="mask"><Chars text={l1} /></span>{" "}
+          <span className="mask"><Chars text={l2} className="text-mute" /></span>{" "}
           <span className="mask mask-deep pr-4">
             <Chars text={l3} className="font-serif italic font-normal tracking-[-0.03em]" charClassName="text-gradient -mx-[0.1em] -mb-[0.3em] px-[0.1em] pb-[0.3em]" />
           </span>
