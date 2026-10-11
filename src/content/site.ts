@@ -61,6 +61,7 @@ export const site = {
   work: [
     {
       title: "Inmap Fiberdocs",
+      image: "/work/fiberdocs.svg",
       category: "IXC Soft",
       year: "2020—2026",
       desc: "De desenvolvedor a tech lead em 6 anos. Documentação e projeto de redes de fibra óptica para provedores de internet: mapa da rede, caixas, cabos e conexões, na web e no app.",
@@ -70,6 +71,7 @@ export const site = {
     },
     {
       title: "Agentes",
+      image: "/work/agentes.jpg",
       category: "Funcionários de IA no WhatsApp",
       year: "2026",
       desc: "SaaS que vende agentes de IA prontos para empresas. Cada agente roda sobre um núcleo comum: número próprio, cobrança, painel e custo medido por ação.",
@@ -79,6 +81,7 @@ export const site = {
     },
     {
       title: "Trecho",
+      image: "/work/trecho.jpg",
       category: "Torre de controle para frotas",
       year: "2026",
       desc: "Radar de fretes, alocação da frota, app do motorista com GPS e foto do canhoto, e lucro real por viagem para donos de caminhão.",
@@ -87,6 +90,7 @@ export const site = {
     },
     {
       title: "Jornal IA",
+      image: "/work/jornal.jpg",
       category: "Curadoria diária com LLM",
       year: "2026",
       desc: "Lê ~30 fontes toda madrugada, filtra e monta a edição do dia com IA. O modelo só escolhe IDs, então não inventa links.",
@@ -96,6 +100,7 @@ export const site = {
     },
     {
       title: "MES",
+      image: "/work/mes.png",
       category: "Sistema de fábrica · indústria de aço",
       year: "2026",
       desc: "Sistema de chão de fábrica que substitui software legado módulo a módulo. IA converte desenhos PDF/DXF em programas de máquina.",
@@ -109,6 +114,7 @@ export const site = {
     desc: string;
     metric: string;
     hue: number;
+    image: string;
     url?: string;
   }[],
 

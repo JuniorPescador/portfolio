@@ -80,7 +80,7 @@ export function Contact() {
       </div>
 
       <footer className="ct-fade mt-16 md:mt-20 flex flex-col gap-6 border-t border-line pt-6 font-mono text-[11px] uppercase tracking-[0.15em] text-mute md:flex-row md:items-center md:justify-between">
-        <span>© {new Date().getFullYear()} {site.name}. Feito com código e café.</span>
+        <span>© {new Date().getFullYear()} {site.name}. Feito com código e Monster.</span>
         <div className="flex gap-6">
           {site.socials.map((s) => (
             <a key={s.label} href={s.href} target="_blank" rel="noreferrer" className="group relative transition-colors hover:text-fg">

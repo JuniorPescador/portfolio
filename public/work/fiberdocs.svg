@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 800" font-family="ui-sans-serif, system-ui, sans-serif">
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#1b2333" stroke-width="1"/>
+    </pattern>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="4" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <!-- map -->
+  <rect width="1280" height="800" fill="#0b1018"/>
+  <rect width="1280" height="800" fill="url(#grid)"/>
+  <g stroke="#182131" stroke-width="22" fill="none" stroke-linecap="round">
+    <path d="M-20 210 L1300 170"/>
+    <path d="M-20 520 C300 500 520 560 1300 480"/>
+    <path d="M260 -20 L310 820"/>
+    <path d="M700 -20 C680 300 760 520 720 820"/>
+    <path d="M1040 -20 L1010 820"/>
+  </g>
+  <g fill="#101722">
+    <rect x="340" y="240" width="320" height="220" rx="10"/>
+    <rect x="780" y="230" width="190" height="210" rx="10"/>
+    <rect x="40" y="250" width="190" height="230" rx="10"/>
+    <rect x="340" y="580" width="320" height="200" rx="10"/>
+    <rect x="1070" y="220" width="200" height="230" rx="10"/>
+  </g>
+
+  <!-- fiber routes -->
+  <g fill="none" stroke-linecap="round" filter="url(#glow)">
+    <path d="M90 190 L300 186 L720 175 L1020 168 L1240 162" stroke="#22d3ee" stroke-width="5"/>
+    <path d="M300 186 L310 360 L318 512 L700 535" stroke="#7c5cff" stroke-width="4"/>
+    <path d="M720 175 C705 300 740 420 735 500" stroke="#ff4fd8" stroke-width="4"/>
+    <path d="M1020 168 L1012 330 L1008 470" stroke="#22d3ee" stroke-width="3" stroke-dasharray="10 8"/>
+    <path d="M318 512 L314 700" stroke="#fbbf24" stroke-width="3"/>
+  </g>
+
+  <!-- boxes (CTO / CEO) -->
+  <g>
+    <g transform="translate(300 186)"><circle r="16" fill="#0b1018" stroke="#22d3ee" stroke-width="4"/><circle r="5" fill="#22d3ee"/></g>
+    <g transform="translate(720 175)"><circle r="16" fill="#0b1018" stroke="#ff4fd8" stroke-width="4"/><circle r="5" fill="#ff4fd8"/></g>
+    <g transform="translate(1020 168)"><circle r="16" fill="#0b1018" stroke="#22d3ee" stroke-width="4"/><circle r="5" fill="#22d3ee"/></g>
+    <g transform="translate(318 512)"><rect x="-15" y="-15" width="30" height="30" rx="6" fill="#0b1018" stroke="#7c5cff" stroke-width="4"/></g>
+    <g transform="translate(700 535)"><rect x="-15" y="-15" width="30" height="30" rx="6" fill="#0b1018" stroke="#7c5cff" stroke-width="4"/></g>
+    <g transform="translate(735 500)"><rect x="-15" y="-15" width="30" height="30" rx="6" fill="#0b1018" stroke="#ff4fd8" stroke-width="4"/></g>
+    <g transform="translate(1008 470)"><rect x="-15" y="-15" width="30" height="30" rx="6" fill="#0b1018" stroke="#22d3ee" stroke-width="4"/></g>
+    <g transform="translate(314 700)"><rect x="-15" y="-15" width="30" height="30" rx="6" fill="#0b1018" stroke="#fbbf24" stroke-width="4"/></g>
+  </g>
+  <!-- client drops -->
+  <g stroke="#3b4a63" stroke-width="2">
+    <path d="M700 535 L760 600 M700 535 L640 610 M700 535 L700 620"/>
+    <path d="M1008 470 L1070 520 M1008 470 L950 530"/>
+  </g>
+  <g fill="#94a3b8">
+    <circle cx="760" cy="600" r="5"/><circle cx="640" cy="610" r="5"/><circle cx="700" cy="620" r="5"/>
+    <circle cx="1070" cy="520" r="5"/><circle cx="950" cy="530" r="5"/>
+  </g>
+
+  <!-- side panel: splice diagram -->
+  <g transform="translate(860 560)">
+    <rect width="380" height="210" rx="16" fill="#0f1623" stroke="#243047"/>
+    <text x="22" y="36" fill="#e2e8f0" font-size="18" font-weight="600">CTO-07 · Fusões</text>
+    <text x="22" y="58" fill="#64748b" font-size="13">Cabo 12F → Splitter 1:8</text>
+    <g transform="translate(22 80)">
+      <g font-size="11" fill="#64748b">
+        <text y="10">1</text><text y="34">2</text><text y="58">3</text><text y="82">4</text><text y="106">5</text>
+      </g>
+      <g stroke-width="5" stroke-linecap="round">
+        <path d="M16 6 H120" stroke="#22c55e"/><path d="M16 30 H120" stroke="#eab308"/>
+        <path d="M16 54 H120" stroke="#f8fafc"/><path d="M16 78 H120" stroke="#3b82f6"/>
+        <path d="M16 102 H120" stroke="#ef4444"/>
+      </g>
+      <g fill="none" stroke="#7c5cff" stroke-width="2">
+        <path d="M120 6 C170 6 170 40 214 40"/><path d="M120 30 C170 30 170 60 214 60"/>
+        <path d="M120 54 C170 54 170 80 214 80"/>
+      </g>
+      <rect x="214" y="26" width="60" height="68" rx="8" fill="#151d2c" stroke="#7c5cff"/>
+      <text x="228" y="65" fill="#c4b5fd" font-size="14" font-weight="600">1:8</text>
+      <g stroke="#475569" stroke-width="2"><path d="M274 40 H330 M274 52 H330 M274 64 H330 M274 76 H330"/></g>
+    </g>
+  </g>
+
+  <!-- top bar -->
+  <rect width="1280" height="56" fill="#0e141f" stroke="#1e293b"/>
+  <circle cx="28" cy="28" r="6" fill="#ef4444"/><circle cx="48" cy="28" r="6" fill="#eab308"/><circle cx="68" cy="28" r="6" fill="#22c55e"/>
+  <text x="100" y="34" fill="#cbd5e1" font-size="16" font-weight="600">Mapa da rede</text>
+  <g font-size="13" fill="#64748b">
+    <text x="240" y="34">Projetos</text><text x="320" y="34">Caixas</text><text x="390" y="34">Cabos</text><text x="455" y="34">Clientes</text>
+  </g>
+  <rect x="1040" y="16" width="220" height="24" rx="12" fill="#151d2c" stroke="#243047"/>
+  <text x="1056" y="33" fill="#475569" font-size="12">Buscar caixa, cabo, cliente…</text>
+</svg>

@@ -1,6 +1,7 @@
 "use client";
 
 import gsap from "gsap";
+import Image from "next/image";
 import { useEffect, useRef } from "react";
 import { site } from "@/content/site";
 import { SectionLabel } from "./SectionLabel";
@@ -41,7 +42,7 @@ function Card({ p, i }: { p: Project; i: number }) {
     <article
       ref={ref}
       data-cursor={p.url ? "abrir" : undefined}
-      className="work-card group relative flex aspect-[4/5] w-[82vw] shrink-0 flex-col justify-between overflow-hidden rounded-3xl border border-line bg-ink-2 p-6 [transform-style:preserve-3d] sm:w-[60vw] md:aspect-[4/5] md:h-[58vh] md:w-auto md:p-8"
+      className="work-card group relative flex min-h-[26rem] w-[82vw] shrink-0 flex-col justify-between overflow-hidden rounded-3xl border border-line bg-ink-2 p-6 [transform-style:preserve-3d] sm:w-[60vw] md:aspect-[4/5] md:h-[60vh] md:w-auto md:p-8"
       style={{ perspective: 1000 }}
     >
       {p.url && (
@@ -68,13 +69,21 @@ function Card({ p, i }: { p: Project; i: number }) {
         <span>{p.year}</span>
       </div>
 
-      <div className="relative [transform:translateZ(40px)]">
-        <span className="mb-4 inline-block rounded-full border border-white/15 bg-black/30 px-3 py-1 font-mono text-[10px] uppercase tracking-wider text-fg/80 backdrop-blur">
+      {/* thumbnail */}
+      <div className="relative mt-4 [transform:translateZ(24px)]">
+        <div className="relative aspect-[2/1] overflow-hidden rounded-xl border border-white/10 bg-ink shadow-[0_20px_60px_-20px_rgba(0,0,0,0.8)] transition-transform duration-700 ease-out-expo group-hover:-translate-y-1 group-hover:scale-[1.02]">
+          <Image src={p.image} alt={`Tela do ${p.title}`} fill sizes="(min-width: 768px) 40vh, 80vw" className="object-cover object-top" />
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/70 via-transparent to-transparent" />
+        </div>
+      </div>
+
+      <div className="relative mt-auto pt-4 [transform:translateZ(40px)]">
+        <span className="mb-3 inline-block rounded-full border border-white/15 bg-black/30 px-3 py-1 font-mono text-[10px] uppercase tracking-wider text-fg/80 backdrop-blur">
           {p.metric}
         </span>
-        <h3 className="text-[clamp(2.6rem,12vw,4rem)] font-medium leading-none tracking-[-0.06em] md:text-[7vh]">{p.title}</h3>
+        <h3 className="text-[clamp(2.6rem,12vw,4rem)] font-medium leading-none tracking-[-0.06em] md:text-[6vh]">{p.title}</h3>
         <p className="mt-2 font-serif text-xl italic text-fg/85">{p.category}</p>
-        <p className="mt-4 max-w-xs text-sm text-fg/80">{p.desc}</p>
+        <p className="mt-3 line-clamp-3 max-w-xs text-sm text-fg/80">{p.desc}</p>
       </div>
     </article>
   );
@@ -103,7 +112,7 @@ export function Work() {
       });
       // cards drift slightly at different speeds while the track moves
       gsap.utils.toArray<HTMLElement>(".work-card").forEach((c, i) => {
-        gsap.fromTo(c, { y: i % 2 ? 60 : -30 }, { y: i % 2 ? -60 : 30, ease: "none", scrollTrigger: { trigger: root.current, start: "top top", end: () => `+=${distance()}`, scrub: true } });
+        gsap.fromTo(c, { y: i % 2 ? 24 : -12 }, { y: i % 2 ? -24 : 12, ease: "none", scrollTrigger: { trigger: root.current, start: "top top", end: () => `+=${distance()}`, scrub: true } });
       });
       gsap.to(".work-progress", { scaleX: 1, ease: "none", scrollTrigger: { trigger: root.current, start: "top top", end: () => `+=${distance()}`, scrub: true } });
       return () => tween.kill();
