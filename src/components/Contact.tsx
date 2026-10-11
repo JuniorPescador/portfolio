@@ -57,7 +57,9 @@ export function Contact() {
         <div className="ct-fade mt-14 flex flex-col items-center gap-5 sm:flex-row">
           <Magnetic strength={0.5}>
             <a
-              href={`mailto:${site.email}`}
+              href={`https://wa.me/${site.whatsapp.number}?text=${encodeURIComponent(site.whatsapp.message)}`}
+              target="_blank"
+              rel="noreferrer"
               data-cursor="falar"
               className="group relative grid h-40 w-40 place-items-center overflow-hidden rounded-full bg-fg text-ink md:h-48 md:w-48"
             >

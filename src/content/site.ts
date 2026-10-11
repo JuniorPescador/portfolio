@@ -9,6 +9,10 @@ export const site = {
   location: "Brasil",
   timezone: "America/Sao_Paulo",
   email: "ltdapescador@gmail.com",
+  whatsapp: {
+    number: "5554999550395",
+    message: "Oi Junior! Vi seu portfólio e quero conversar sobre um projeto.",
+  },
   available: true,
 
   hero: {
