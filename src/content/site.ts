@@ -22,9 +22,9 @@ export const site = {
 
   stats: [
     { value: 6, suffix: "+", label: "anos escrevendo software" },
-    { value: 40, suffix: "+", label: "projetos entregues" },
-    { value: 12, suffix: "", label: "empresas atendidas com IA" },
-    { value: 1, suffix: "M+", label: "requisições de LLM por mês" },
+    { value: 15, suffix: "+", label: "projetos entregues" },
+    { value: 5, suffix: "", label: "empresas atendidas" },
+    { value: 11, suffix: "\u00A0bi", label: "tokens de IA processados por mês" },
   ],
 
   services: [
@@ -56,10 +56,10 @@ export const site = {
 
   work: [
     {
-      title: "FiberDocs",
+      title: "Fiberdocs",
       category: "inMap · IXC Soft",
-      year: "2021—2024",
-      desc: "Documentação e projeto de redes de fibra óptica para provedores de internet: mapa da rede, caixas, cabos e conexões entre cada elemento, na web e no app.",
+      year: "2020—2026",
+      desc: "De desenvolvedor a tech lead em 6 anos. Documentação e projeto de redes de fibra óptica para provedores de internet: mapa da rede, caixas, cabos e conexões, na web e no app.",
       metric: "3× melhor software de redes · RTI",
       hue: 210,
       url: "https://wiki-erp.ixcsoft.com.br/documentacao/menu-sistema/inmap/fiberdocs/introducao-ao-fiberdocs",
@@ -91,8 +91,8 @@ export const site = {
       url: "https://jornal.presenzasolucoes.com/",
     },
     {
-      title: "Exact",
-      category: "MES para indústria de aço",
+      title: "MES",
+      category: "Sistema de fábrica · indústria de aço",
       year: "2026",
       desc: "Sistema de chão de fábrica que substitui software legado módulo a módulo. IA converte desenhos PDF/DXF em programas de máquina.",
       metric: "Rodando na fábrica",
