@@ -18,7 +18,7 @@ export const site = {
   hero: {
     kicker: "Engenharia de IA para empresas",
     lines: ["Eu construo", "sistemas que", "pensam."],
-    sub: "6 anos transformando código em produto. Hoje, desenho e entrego soluções com IA que cortam custo, aceleram times e viram vantagem competitiva.",
+    sub: "Desenho e entrego soluções com IA que cortam custo, aceleram times e viram vantagem competitiva.",
   },
 
   manifesto:
