@@ -13,13 +13,16 @@ const instrument = Instrument_Serif({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(process.env.SITE_URL ?? "https://portfolio-production-d345.up.railway.app"),
   title: `${site.name} — ${site.role}`,
   description: site.hero.sub,
   openGraph: {
     title: `${site.name} — ${site.role}`,
     description: site.hero.sub,
     type: "website",
+    locale: "pt_BR",
   },
+  twitter: { card: "summary_large_image" },
 };
 
 export const viewport: Viewport = {
