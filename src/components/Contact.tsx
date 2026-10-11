@@ -51,7 +51,7 @@ export function Contact() {
   return (
     <section id="contato" ref={root} className="relative flex flex-col justify-between px-5 pb-8 pt-20 md:min-h-[100svh] md:px-10 md:pt-32">
       <div className="flex flex-1 flex-col items-center justify-center text-center">
-        <p className="ct-fade mb-8 font-mono text-xs uppercase tracking-[0.25em] text-mute">05 — Contato</p>
+        <p className="ct-fade mb-8 font-mono text-xs uppercase tracking-[0.25em] text-mute">06 — Contato</p>
         <h2 className="ct-title text-[clamp(3.4rem,13vw,14rem)] font-medium leading-[0.85] tracking-[-0.06em]">
           <span className="mask">{split("Vamos construir")}</span>
           <span className="mask mask-deep font-serif font-normal italic">
