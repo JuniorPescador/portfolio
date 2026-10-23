@@ -5,6 +5,11 @@ export const siteUrl = (process.env.SITE_URL ?? "https://portfolio-production-d3
 
 const whatsappUrl = `https://wa.me/${site.whatsapp.number}`;
 
+/** "Quem constrói" as plain text (llms.txt, JSON-LD). */
+export const aboutText = site.about
+  .map((seg) => (typeof seg === "string" ? seg : "strong" in seg ? seg.strong : site.companies[seg.company].name))
+  .join("");
+
 /** WhatsApp chat link with the greeting already typed. */
 export const whatsappChatUrl = `${whatsappUrl}?text=${encodeURIComponent(site.whatsapp.message)}`;
 
@@ -32,6 +37,11 @@ export function buildJsonLd() {
         telephone: `+${site.whatsapp.number}`,
         nationality: { "@type": "Country", name: "Brasil" },
         sameAs: [...site.socials.map((s) => s.href), whatsappUrl],
+        worksFor: Object.values(site.companies).map((c) => ({
+          "@type": "Organization",
+          name: c.name,
+          ...("url" in c ? { url: c.url } : {}),
+        })),
         knowsAbout: [
           "Inteligência artificial",
           "Agentes de IA",
