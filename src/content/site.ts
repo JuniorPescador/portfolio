@@ -65,9 +65,6 @@ export const site = {
   },
 
   hero: {
-    kicker: "Engenharia de IA para empresas",
-    lines: ["Eu construo", "sistemas que", "pensam."],
-    sub: "Desenho e entrego soluções com IA que cortam custo, aceleram times e viram vantagem competitiva.",
     /** Which version is live. The other two are ready for an A/B test (spec, step 2). */
     active: "a" as "a" | "b" | "c",
     variants: {

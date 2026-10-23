@@ -5,6 +5,9 @@ export const siteUrl = (process.env.SITE_URL ?? "https://portfolio-production-d3
 
 const whatsappUrl = `https://wa.me/${site.whatsapp.number}`;
 
+/** WhatsApp chat link with the greeting already typed. */
+export const whatsappChatUrl = `${whatsappUrl}?text=${encodeURIComponent(site.whatsapp.message)}`;
+
 export function buildJsonLd() {
   const personId = `${siteUrl}/#person`;
   const services = site.services.map((s) => ({
