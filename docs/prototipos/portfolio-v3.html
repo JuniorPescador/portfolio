@@ -1,0 +1,596 @@
+<!doctype html>
+<!--
+  Protótipo do portfólio v3 (issue #6) — HTML estático, sem rede, para o portão 1.
+  Abre servido da raiz do repo (as imagens dos projetos vêm de ../../public/work/).
+  ?v=a|b|c escolhe a versão do topo · ?limpo esconde a barra do protótipo
+  · ?semvidro mostra a reserva sem desfoque · ?semmov desliga o movimento.
+-->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>Junior Pescador — Engenheiro de IA · protótipo v3</title>
+<style>
+:root{
+  --bg:#000; --bg-2:#0a0a0c;
+  --text:#f5f5f7; --text-2:#a1a1a6; --text-3:#86868b;
+  --linha:rgba(255,255,255,.1);
+  --azul:#2997ff; --azul-botao:#0071e3; --azul-botao-hover:#0a7cf0;
+  --vidro:rgba(30,30,34,.42); --vidro-denso:rgba(16,16,20,.68); --vidro-reserva:rgba(28,28,30,.94);
+  --titanio:linear-gradient(100deg,#f5f5f7 0%,#c9cbd0 26%,#8e9196 50%,#d9dadd 74%,#f5f5f7 100%);
+  --ease:cubic-bezier(.16,1,.3,1);
+  --fonte:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",Inter,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg);color:var(--text);font-family:var(--fonte);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;scroll-behavior:smooth;scroll-padding-top:80px;text-size-adjust:100%}
+body{font-size:17px;line-height:1.47;letter-spacing:-.022em}
+main,.rodape{overflow-x:clip}  /* as luzes passam da borda: corta aqui (no body o corte vai para a janela e o iOS ainda rola) */
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--azul);outline-offset:3px;border-radius:8px}
+.wrap{width:min(1120px,100% - 32px);margin-inline:auto}
+@media (min-width:768px){.wrap{width:min(1120px,100% - 80px)}}
+.so-leitor{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- vidro: desfoque + borda de luz (máscara) + reserva sólida ---------- */
+.vidro{position:relative;--text-2:#d2d2d7;
+  background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.015)),var(--vidro);
+  -webkit-backdrop-filter:blur(24px) saturate(170%);backdrop-filter:blur(24px) saturate(170%);
+  box-shadow:0 24px 60px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.16),inset 0 -1px 0 rgba(255,255,255,.04)}
+.vidro--denso{background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.01)),var(--vidro-denso)}
+.vidro::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;
+  background:linear-gradient(150deg,rgba(255,255,255,.42),rgba(255,255,255,.08) 32%,rgba(255,255,255,0) 55%,rgba(255,255,255,.16) 100%);
+  -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.vidro{background:var(--vidro-reserva)}}
+html.sem-vidro .vidro{-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--vidro-reserva)}
+
+/* luz ambiente: é o que o vidro desfoca */
+.luz{position:absolute;pointer-events:none;border-radius:50%;z-index:-1}
+.luz--azul{background:radial-gradient(closest-side,rgba(41,151,255,.30),rgba(41,151,255,0))}
+.luz--violeta{background:radial-gradient(closest-side,rgba(130,92,255,.26),rgba(130,92,255,0))}
+.luz--prata{background:radial-gradient(closest-side,rgba(220,224,232,.10),rgba(220,224,232,0))}
+
+/* texto em titânio: só dentro de @supports, senão sobraria texto transparente */
+@supports ((-webkit-background-clip:text) or (background-clip:text)){
+  .ti{background:var(--titanio);-webkit-background-clip:text;background-clip:text;color:transparent}
+}
+
+/* ---------- botões ---------- */
+.botao{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 26px;border-radius:999px;
+  background:var(--azul-botao);color:#fff;font-size:17px;font-weight:500;letter-spacing:-.01em;
+  transition:background-color .25s var(--ease),transform .2s var(--ease)}
+.botao:hover{background:var(--azul-botao-hover)}
+.botao:active{transform:scale(.97)}
+.botao--peq{min-height:44px;padding:0 18px;font-size:14px}
+.botao-vidro{display:inline-flex;align-items:center;gap:6px;min-height:48px;padding:0 22px;border-radius:999px;font-size:17px;font-weight:500;color:var(--text);
+  transition:background-color .25s var(--ease),transform .2s var(--ease)}
+.botao-vidro:hover{background-color:rgba(60,60,66,.55)}
+.botao-vidro:active{transform:scale(.97)}
+.seta{width:9px;height:14px;flex:none;transition:translate .25s var(--ease)}
+.botao-vidro:hover .seta,.link-seta:hover .seta{translate:3px 0}
+.link-seta{display:inline-flex;align-items:center;gap:6px;color:var(--azul);font-size:17px;min-height:44px}
+.link-seta:hover{text-decoration:underline;text-underline-offset:3px}
+
+/* ---------- menu ---------- */
+.nav{--vidro:rgba(20,20,24,.62);position:sticky;top:10px;z-index:50;margin:10px auto 0;width:min(1120px,100% - 20px);height:56px;border-radius:999px;
+  display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 6px 0 22px}
+.nav__nome{display:inline-flex;align-items:center;min-height:44px;font-weight:600;font-size:17px;letter-spacing:-.02em;white-space:nowrap}
+.nav__links{display:none;gap:28px;font-size:14px;color:var(--text-2)}
+.nav__links a{min-height:44px;display:inline-flex;align-items:center;transition:color .2s}
+.nav__links a:hover{color:var(--text)}
+@media (min-width:860px){.nav__links{display:flex}}
+
+/* ---------- topo ---------- */
+.hero{position:relative;isolation:isolate;padding:clamp(36px,7vh,84px) 0 0;text-align:center}
+.eyebrow{font-size:clamp(15px,1.5vw,19px);font-weight:600;color:var(--text-2);letter-spacing:-.01em}
+h1{font-size:clamp(31px,8.6vw,80px);line-height:1.05;font-weight:600;letter-spacing:-.035em;margin:14px auto 0;max-width:17ch;text-wrap:balance}
+h1 .ti{display:block;padding-bottom:.06em}
+.hero__sub{max-width:34em;margin:18px auto 0;font-size:clamp(17px,1.6vw,21px);line-height:1.42;color:var(--text-2)}
+.hero__acao{display:flex;gap:12px;justify-content:center;align-items:center;flex-wrap:wrap;margin-top:26px}
+
+.palco{position:relative;width:min(1000px,100% - 24px);margin:clamp(44px,6vw,80px) auto 0;padding-bottom:4%}
+.palco .luz--azul{width:90%;aspect-ratio:1.7;left:5%;top:-8%}
+.palco .luz--violeta{width:55%;aspect-ratio:1;right:-6%;top:22%}
+.laptop{position:relative;width:86%;margin:0 auto}
+.laptop__tela{aspect-ratio:16/10;border-radius:clamp(10px,1.8vw,22px) clamp(10px,1.8vw,22px) 0 0;background:#0b0b0c;padding:1.3%;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.14),0 50px 120px rgba(0,0,0,.7)}
+.laptop__tela img{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:clamp(3px,.5vw,6px)}
+.laptop__base{position:relative;height:clamp(9px,1.5vw,18px);width:114%;margin-left:-7%;border-radius:0 0 50% 50% / 0 0 100% 100%;
+  background:linear-gradient(180deg,#5a5c61 0%,#2a2b2e 35%,#141416 100%)}
+.laptop__base::before{content:"";position:absolute;left:50%;top:0;width:15%;height:45%;transform:translateX(-50%);background:#0e0e10;border-radius:0 0 9px 9px}
+.celular{position:relative;border-radius:15% / 7%;padding:3.4%;background:#050506;
+  box-shadow:inset 0 0 0 1.5px #6d7076,inset 0 0 0 3px #1c1d20,0 30px 80px rgba(0,0,0,.75)}
+.celular::after{content:"";position:absolute;left:50%;top:3.5%;width:30%;height:0;padding-top:8.6%;transform:translateX(-50%);background:#000;border-radius:999px}
+.celular__tela{display:block;background:#000;padding-top:16%;border-radius:12% / 5.6%;overflow:hidden;aspect-ratio:780/1820}
+.celular__tela img{width:100%;height:auto;border-radius:0}
+.palco .celular{position:absolute;right:3%;bottom:-3%;width:21%}
+@media (max-width:640px){.palco .laptop{width:90%;margin-left:2%}.palco .celular{width:28%;right:1%}}
+.chip{position:absolute;display:flex;align-items:center;gap:10px;padding:12px 16px;border-radius:18px;font-size:14px;line-height:1.3;text-align:left;white-space:nowrap}
+.chip b{font-weight:600}
+.chip span{color:var(--text-2)}
+.chip .ponto{width:8px;height:8px;border-radius:50%;background:#30d158;flex:none;box-shadow:0 0 0 3px rgba(48,209,88,.18)}
+.chip--1{left:0;top:16%}
+.chip--2{left:5%;bottom:14%}
+@media (max-width:640px){.chip--2{display:none}.chip--1{left:2%;top:auto;bottom:-6%;padding:10px 12px;font-size:13px}}
+
+.numeros{position:relative;display:grid;grid-template-columns:repeat(2,1fr);width:min(1000px,100% - 32px);margin:clamp(56px,7vw,96px) auto 0;border-radius:28px;text-align:left}
+.numeros > div{display:flex;flex-direction:column-reverse;justify-content:flex-end;padding:22px 20px}
+.numeros > div + div{border-left:1px solid var(--linha)}
+.numeros > div:nth-child(3){border-left:0;border-top:1px solid var(--linha)}
+.numeros > div:nth-child(4){border-top:1px solid var(--linha)}
+.numeros dd{font-size:clamp(30px,4vw,48px);font-weight:600;letter-spacing:-.035em;line-height:1.05}
+.numeros dt{font-size:14px;color:var(--text-2);margin-top:6px;line-height:1.35}
+@media (min-width:860px){.numeros{grid-template-columns:repeat(4,1fr)}.numeros > div{padding:28px 28px}
+  .numeros > div:nth-child(3){border-left:1px solid var(--linha);border-top:0}.numeros > div:nth-child(4){border-top:0}}
+
+/* ---------- seções ---------- */
+.secao{position:relative;isolation:isolate;padding:clamp(96px,12vw,168px) 0 0}
+.secao__titulo{font-size:clamp(32px,5.2vw,64px);font-weight:600;letter-spacing:-.035em;line-height:1.06;max-width:16ch}
+.secao__intro{margin-top:16px;max-width:36em;font-size:clamp(17px,1.6vw,21px);line-height:1.42;color:var(--text-2)}
+
+/* galeria de projetos */
+.galeria{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;
+  padding:44px max(16px,calc((100% - 1120px) / 2)) 4px;scroll-padding-inline:max(16px,calc((100% - 1120px) / 2))}
+.galeria::-webkit-scrollbar{display:none}
+@media (min-width:768px){.galeria{padding-inline:max(40px,calc((100% - 1120px) / 2));scroll-padding-inline:max(40px,calc((100% - 1120px) / 2))}}
+.cartao{--h:220;position:relative;isolation:isolate;flex:0 0 min(86vw,720px);height:clamp(560px,62vw,640px);scroll-snap-align:start;border-radius:28px;overflow:hidden;
+  background:#0b0b0d;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.cartao__luz{position:absolute;inset:-25% -15% auto;height:85%;z-index:-1;background:radial-gradient(closest-side,hsl(var(--h) 85% 58% / .42),transparent)}
+.cartao__midia{position:absolute;inset:0;display:flex;justify-content:center;padding-top:36px}
+.cartao__midia .celular{width:min(58%,300px);align-self:flex-start}
+.cartao__midia .laptop{width:88%;margin-top:4px}
+.cartao__midia .laptop__base{width:112%;margin-left:-6%}
+.cartao__midia .monitor{width:84%;align-self:flex-start;border-radius:16px;padding:1.2%;background:#0b0b0c;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14),0 40px 90px rgba(0,0,0,.65)}
+.cartao__midia .monitor img{border-radius:8px;width:100%}
+.cartao__midia .capa{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 30%}
+.cartao__midia img{transition:scale 1s var(--ease)}
+@media (hover:hover){.cartao:hover .cartao__midia img{scale:1.02}}
+.cartao__texto{position:absolute;left:12px;right:12px;bottom:12px;border-radius:22px;padding:20px 22px 16px}
+.cartao__cat{font-size:13px;font-weight:500;color:var(--text-2);letter-spacing:-.005em}
+.cartao h3{font-size:clamp(24px,2.6vw,30px);font-weight:600;letter-spacing:-.025em;line-height:1.1;margin-top:4px}
+.cartao__desc{font-size:15px;line-height:1.45;color:var(--text-2);margin-top:8px;max-width:46em}
+.cartao__rodape{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:10px;flex-wrap:wrap}
+.cartao__metrica{font-size:14px;font-weight:600}
+.cartao .link-seta{font-size:15px}
+.galeria__controles{display:flex;justify-content:flex-end;align-items:center;gap:14px;margin-top:20px}
+.pontos{display:flex;margin-right:auto;margin-left:-7px}
+.pontos button{height:44px;padding:0 7px;display:grid;place-items:center}
+.pontos button::before{content:"";display:block;width:10px;height:10px;border-radius:999px;background:#48484a;transition:background-color .3s,width .4s var(--ease)}
+.pontos button[aria-current="true"]::before{background:var(--text);width:28px}
+.circulo{width:44px;height:44px;border-radius:50%;display:grid;place-items:center}
+.circulo svg{width:10px;height:16px}
+.circulo:disabled{opacity:.35;cursor:default}
+
+/* manifesto que acende com a rolagem */
+.manifesto{padding:clamp(120px,16vw,220px) 0 clamp(24px,4vw,40px)}
+.manifesto p{font-size:clamp(28px,4.8vw,64px);font-weight:600;letter-spacing:-.035em;line-height:1.12;max-width:27ch}
+.manifesto.acende .w{color:#3a3a3d;transition:color .5s var(--ease)}
+.manifesto.acende .w.on{color:var(--text)}
+
+/* serviços em bento */
+.servicos .luz--azul{width:70%;aspect-ratio:1.4;left:-10%;top:30%}
+.servicos .luz--violeta{width:60%;aspect-ratio:1.2;right:-12%;top:52%}
+.bento{display:grid;gap:16px;margin-top:48px;grid-template-columns:1fr}
+@media (min-width:768px){.bento{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:1024px){.bento{grid-template-columns:repeat(6,1fr)}.t1,.t4{grid-column:span 4}.t2,.t3{grid-column:span 2}}
+.tile{border-radius:28px;padding:clamp(26px,3vw,40px);min-height:300px;display:flex;flex-direction:column;gap:6px}
+.tile__icone{width:52px;height:52px;margin-bottom:auto}
+.tile__icone path,.tile__icone circle{fill:none;stroke:url(#ti);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.tile__frase{font-size:clamp(26px,3vw,40px);font-weight:600;letter-spacing:-.035em;line-height:1.08;margin:28px 0 14px;max-width:14ch}
+.tile__num{font-size:13px;font-weight:600;color:var(--text-3);margin-top:28px}
+.tile h3{font-size:clamp(22px,2.2vw,28px);font-weight:600;letter-spacing:-.025em;line-height:1.15}
+.tile p{color:var(--text-2);line-height:1.45}
+.tile__tags{margin-top:10px;font-size:13px;color:var(--text-3)}
+.tile .tile__tags{color:#a1a1a6}
+
+/* como começa */
+.passos{display:grid;gap:16px;margin-top:48px;grid-template-columns:1fr;list-style:none}
+@media (min-width:860px){.passos{grid-template-columns:repeat(3,1fr)}}
+.passo{border-radius:28px;padding:28px 28px 32px}
+.passo__n{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:600;font-size:17px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.28)}
+.passo h3{font-size:24px;font-weight:600;letter-spacing:-.025em;margin-top:28px}
+.passo p{color:var(--text-2);margin-top:8px;line-height:1.45}
+.processo .luz--prata{width:80%;aspect-ratio:2;left:10%;top:35%}
+
+/* quem constrói */
+.sobre__grade{display:grid;gap:clamp(36px,5vw,72px);align-items:start}
+@media (min-width:900px){.sobre__grade{grid-template-columns:5fr 7fr;align-items:center}}
+.foto{border-radius:28px;overflow:hidden;aspect-ratio:4/5;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),0 40px 100px rgba(0,0,0,.6);max-width:520px}
+.foto img{width:100%;height:100%;object-fit:cover}
+.sobre__bio{margin-top:20px;font-size:clamp(17px,1.5vw,19px);line-height:1.5;color:var(--text-2);max-width:34em}
+.sobre__bio strong{color:var(--text);font-weight:600}
+.link-texto{color:var(--azul);font-weight:500}
+.link-texto:hover{text-decoration:underline;text-underline-offset:3px}
+.ficha{margin-top:32px;border-radius:24px;padding:6px 24px}
+.ficha__titulo{font-size:13px;font-weight:600;color:var(--text-2);padding:16px 0 6px}
+.ficha dl > div{display:grid;grid-template-columns:110px 1fr;gap:12px;padding:12px 0;border-top:1px solid var(--linha);font-size:15px}
+.ficha dt{color:var(--text-2)}
+.redes{display:flex;gap:24px;margin-top:20px;flex-wrap:wrap}
+
+/* perguntas */
+.faq__lista{margin-top:40px;border-bottom:1px solid var(--linha);max-width:860px}
+.faq details{border-top:1px solid var(--linha)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;min-height:64px;padding:16px 0;font-size:clamp(17px,1.6vw,21px);font-weight:600;letter-spacing:-.02em}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";flex:none;width:14px;height:14px;
+  background:linear-gradient(currentColor,currentColor) center/14px 1.6px no-repeat,linear-gradient(currentColor,currentColor) center/1.6px 14px no-repeat;
+  transition:rotate .35s var(--ease);color:var(--text-2)}
+.faq details[open] summary::after{rotate:45deg}
+.faq details p{padding:0 0 24px;color:var(--text-2);max-width:42em;line-height:1.5}
+
+/* chamada final */
+.final{padding-bottom:clamp(96px,12vw,160px)}
+.final .luz--azul{width:70%;aspect-ratio:1.6;left:-5%;top:18%}
+.final .luz--violeta{width:60%;aspect-ratio:1.4;right:-8%;top:26%}
+.final__painel{border-radius:36px;padding:clamp(48px,7vw,96px) clamp(24px,5vw,72px);text-align:center}
+.final__painel h2{font-size:clamp(32px,5.2vw,64px);font-weight:600;letter-spacing:-.035em;line-height:1.06;max-width:15ch;margin:0 auto}
+.final__painel p{margin:18px auto 0;max-width:30em;font-size:clamp(17px,1.6vw,21px);color:var(--text-2);line-height:1.42}
+.final__acao{display:flex;flex-direction:column;align-items:center;gap:14px;margin-top:30px}
+.final__email{font-size:15px;color:var(--text-2)}
+.final__email a{color:var(--azul);display:inline-block;padding:10px 0}
+.final__email a:hover{text-decoration:underline}
+
+.rodape{border-top:1px solid var(--linha);padding:22px 0 40px;font-size:12px;line-height:1.6;color:var(--text-3)}
+.rodape .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+.rodape nav{display:flex;gap:20px}
+.rodape a{color:var(--text-2);display:inline-flex;align-items:center;min-height:44px}
+.rodape a:hover{color:var(--text)}
+
+/* ---------- movimento ----------
+   1. Entrada do topo: só esconde depois que o JS confirma que pode animar (html.anima), com duas redes.
+   2. Revelar ao rolar: animação ligada à rolagem (view()), só onde o navegador suporta. A posição
+      decide o quadro, então nada fica preso invisível; sem suporte, tudo nasce visível.
+   3. Celular do topo sobe um pouco ao rolar (profundidade). */
+html.anima .anim{opacity:0;transform:translateY(22px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+html.anima .anim--surge{transform:translateY(36px) scale(.965);transition-duration:1.3s}
+html.anima .anim.ok{opacity:1;transform:none}
+html.anima .d1{transition-delay:80ms}html.anima .d2{transition-delay:160ms}html.anima .d3{transition-delay:240ms}
+html.anima .d4{transition-delay:340ms}html.anima .d5{transition-delay:480ms}
+@supports (animation-timeline:view()){
+  @media (prefers-reduced-motion:no-preference){
+    html:not(.sem-mov) .revela{animation:revela both cubic-bezier(.16,1,.3,1);animation-timeline:view();animation-range:entry 0% entry 60%}
+    html:not(.sem-mov) .palco .celular{animation:sobe-celular both cubic-bezier(.4,0,.2,1);animation-timeline:scroll(root);animation-range:0 640px}
+  }
+}
+@keyframes revela{from{opacity:0;translate:0 40px;scale:.985}to{opacity:1;translate:0 0;scale:1}}
+@keyframes sobe-celular{to{translate:0 -56px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition-duration:.01ms!important}}
+
+/* ---------- só do protótipo ---------- */
+.proto{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);z-index:60;display:flex;align-items:center;gap:6px;padding:6px 8px 6px 14px;border-radius:999px;font-size:12px;color:var(--text-2);white-space:nowrap}
+.proto b{color:var(--text);font-weight:600;margin-right:4px}
+.proto button{min-width:30px;height:30px;border-radius:999px;padding:0 10px;font-size:12px;font-weight:600;color:var(--text-2)}
+.proto button[aria-pressed="true"]{background:var(--text);color:#000}
+.proto i{width:1px;height:16px;background:var(--linha);margin:0 4px}
+html.limpo .proto{display:none}
+</style>
+</head>
+<body>
+<svg class="so-leitor" aria-hidden="true" focusable="false"><defs>
+  <linearGradient id="ti" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f5f5f7"/><stop offset=".55" stop-color="#8e9196"/><stop offset="1" stop-color="#e3e4e6"/></linearGradient>
+  <symbol id="seta" viewBox="0 0 9 14"><path d="M1.5 1.5 7 7l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="seta-esq" viewBox="0 0 9 14"><path d="M7.5 1.5 2 7l5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</defs></svg>
+
+<header class="nav vidro" aria-label="Menu">
+  <a class="nav__nome" href="#topo">Junior Pescador</a>
+  <nav class="nav__links" aria-label="Seções">
+    <a href="#projetos">Projetos</a><a href="#servicos">Serviços</a><a href="#sobre">Sobre</a><a href="#contato">Contato</a>
+  </nav>
+  <a class="botao botao--peq" href="https://wa.me/5554999550395?text=Oi%20Junior!%20Vi%20seu%20portf%C3%B3lio%20e%20quero%20conversar%20sobre%20um%20projeto.">Conversar</a>
+</header>
+
+<main id="topo">
+  <section class="hero" aria-labelledby="titulo">
+    <div class="wrap">
+      <p class="eyebrow anim d1">Junior Pescador · Engenheiro de IA</p>
+      <h1 id="titulo" class="anim d2" data-ab="h1">Sistemas com IA <span class="ti">que trabalham pela sua empresa.</span></h1>
+      <p class="hero__sub anim d3" data-ab="sub">Agentes, automações e produtos com IA, do desenho ao deploy. Processos manuais de horas viram segundos.</p>
+      <div class="hero__acao anim d4">
+        <a class="botao" data-ab="cta" href="https://wa.me/5554999550395?text=Oi%20Junior!%20Vi%20seu%20portf%C3%B3lio%20e%20quero%20conversar%20sobre%20um%20projeto.">Conversar no WhatsApp</a>
+        <a class="botao-vidro vidro" href="#projetos"><span data-ab="sec">Ver projetos</span><svg class="seta" aria-hidden="true"><use href="#seta"/></svg></a>
+      </div>
+    </div>
+
+    <div class="palco anim anim--surge d5">
+      <div class="luz luz--azul" aria-hidden="true"></div><div class="luz luz--violeta" aria-hidden="true"></div>
+      <figure class="laptop">
+        <div class="laptop__tela"><img src="portfolio-v3/agentes-desktop.webp" width="1760" height="1100" alt="Agentes, funcionários de IA no WhatsApp, aberto no computador" fetchpriority="high"></div>
+        <div class="laptop__base" aria-hidden="true"></div>
+      </figure>
+      <figure class="celular"><span class="celular__tela"><img src="portfolio-v3/trecho-celular.webp" width="780" height="1688" alt="Trecho, gestão de frotas, aberto no celular"></span></figure>
+      <p class="chip chip--1 vidro"><i class="ponto" aria-hidden="true"></i><b>Agentes</b><span>em produção</span></p>
+      <p class="chip chip--2 vidro"><b>Trecho</b><span>web + app do motorista</span></p>
+    </div>
+
+    <dl class="numeros vidro revela" aria-label="Em números">
+      <div><dt>anos escrevendo software</dt><dd class="ti">6+</dd></div>
+      <div><dt>projetos entregues</dt><dd class="ti">15+</dd></div>
+      <div><dt>empresas atendidas</dt><dd class="ti">5</dd></div>
+      <div><dt>tokens de IA processados por mês</dt><dd class="ti">11&nbsp;bi</dd></div>
+    </dl>
+  </section>
+
+  <section class="secao destaques" id="projetos" aria-labelledby="t-projetos">
+    <div class="wrap">
+      <h2 class="secao__titulo revela" id="t-projetos">Projetos que já rodam.</h2>
+    </div>
+    <div class="galeria" id="galeria" tabindex="0" aria-label="Projetos, role para o lado">
+      <article class="cartao" style="--h:265">
+        <div class="cartao__luz" aria-hidden="true"></div>
+        <div class="cartao__midia"><figure class="celular"><span class="celular__tela"><img src="portfolio-v3/agentes-celular.webp" width="780" height="1688" alt="Agentes no celular" loading="lazy"></span></figure></div>
+        <div class="cartao__texto vidro vidro--denso">
+          <p class="cartao__cat">Funcionários de IA no WhatsApp · 2026</p>
+          <h3>Agentes</h3>
+          <p class="cartao__desc">SaaS que vende agentes de IA prontos para empresas. Cada agente roda sobre um núcleo comum: número próprio, cobrança, painel e custo medido por ação.</p>
+          <div class="cartao__rodape"><p class="cartao__metrica">Em produção</p><a class="link-seta" href="https://agentes.presenzasolucoes.com">Visitar<svg class="seta" aria-hidden="true"><use href="#seta"/></svg></a></div>
+        </div>
+      </article>
+      <article class="cartao" style="--h:340">
+        <div class="cartao__luz" aria-hidden="true"></div>
+        <div class="cartao__midia"><div class="monitor"><img src="../../public/work/mes.png" width="640" height="400" alt="Tela do MES no chão de fábrica" loading="lazy"></div></div>
+        <div class="cartao__texto vidro vidro--denso">
+          <p class="cartao__cat">Sistema de fábrica · indústria de aço · 2026</p>
+          <h3>MES</h3>
+          <p class="cartao__desc">Sistema de chão de fábrica que substitui software legado módulo a módulo. IA converte desenhos PDF/DXF em programas de máquina.</p>
+          <div class="cartao__rodape"><p class="cartao__metrica">Rodando na fábrica</p></div>
+        </div>
+      </article>
+      <article class="cartao" style="--h:30">
+        <div class="cartao__luz" aria-hidden="true"></div>
+        <div class="cartao__midia"><figure class="laptop"><div class="laptop__tela"><img src="portfolio-v3/trecho-desktop.webp" width="1760" height="1100" alt="Trecho no computador" loading="lazy"></div><div class="laptop__base" aria-hidden="true"></div></figure></div>
+        <div class="cartao__texto vidro vidro--denso">
+          <p class="cartao__cat">Torre de controle para frotas · 2026</p>
+          <h3>Trecho</h3>
+          <p class="cartao__desc">Radar de fretes, alocação da frota, app do motorista com GPS e foto do canhoto, e lucro real por viagem para donos de caminhão.</p>
+          <div class="cartao__rodape"><p class="cartao__metrica">Web + app mobile</p></div>
+        </div>
+      </article>
+      <article class="cartao" style="--h:160">
+        <div class="cartao__luz" aria-hidden="true"></div>
+        <div class="cartao__midia"><figure class="celular"><span class="celular__tela"><img src="portfolio-v3/jornal-celular.webp" width="780" height="1688" alt="Jornal IA no celular" loading="lazy"></span></figure></div>
+        <div class="cartao__texto vidro vidro--denso">
+          <p class="cartao__cat">Curadoria diária com LLM · 2026</p>
+          <h3>Jornal IA</h3>
+          <p class="cartao__desc">Lê ~30 fontes toda madrugada, filtra e monta a edição do dia com IA. O modelo só escolhe IDs, então não inventa links.</p>
+          <div class="cartao__rodape"><p class="cartao__metrica">Todo dia às 05:00</p><a class="link-seta" href="https://jornal.presenzasolucoes.com/">Visitar<svg class="seta" aria-hidden="true"><use href="#seta"/></svg></a></div>
+        </div>
+      </article>
+      <article class="cartao" style="--h:210">
+        <div class="cartao__luz" aria-hidden="true"></div>
+        <div class="cartao__midia"><img class="capa" src="../../public/work/fiberdocs.jpg" width="1200" height="600" alt="Selo de 3× campeão na pesquisa Marcas de Destaque RTI" loading="lazy"></div>
+        <div class="cartao__texto vidro vidro--denso">
+          <p class="cartao__cat">IXC Soft · 2020—2026</p>
+          <h3>Inmap Fiberdocs</h3>
+          <p class="cartao__desc">De desenvolvedor a tech lead em 6 anos. Documentação e projeto de redes de fibra óptica para provedores de internet: mapa da rede, caixas, cabos e conexões, na web e no app.</p>
+          <div class="cartao__rodape"><p class="cartao__metrica">3× campeão · Marcas de Destaque RTI</p><a class="link-seta" href="https://wiki-erp.ixcsoft.com.br/documentacao/menu-sistema/inmap/fiberdocs/introducao-ao-fiberdocs">Documentação<svg class="seta" aria-hidden="true"><use href="#seta"/></svg></a></div>
+        </div>
+      </article>
+    </div>
+    <div class="wrap galeria__controles">
+      <div class="pontos" role="group" aria-label="Ir para o projeto"></div>
+      <button class="circulo vidro" type="button" data-dir="-1" aria-label="Projeto anterior"><svg aria-hidden="true"><use href="#seta-esq"/></svg></button>
+      <button class="circulo vidro" type="button" data-dir="1" aria-label="Próximo projeto"><svg aria-hidden="true"><use href="#seta"/></svg></button>
+    </div>
+  </section>
+
+  <section class="manifesto" aria-label="Manifesto">
+    <div class="wrap"><p data-acende>Não vendo hype. Eu entrego IA que roda em produção — agentes, automações e produtos que resolvem problemas reais, medidos em horas economizadas e receita gerada.</p></div>
+  </section>
+
+  <section class="secao servicos" id="servicos" aria-labelledby="t-servicos">
+    <div class="luz luz--azul" aria-hidden="true"></div><div class="luz luz--violeta" aria-hidden="true"></div>
+    <div class="wrap">
+      <h2 class="secao__titulo revela" id="t-servicos">O que eu construo.</h2>
+      <p class="secao__intro revela">Desenho e entrego soluções com IA que cortam custo, aceleram times e viram vantagem competitiva.</p>
+      <div class="bento">
+        <article class="tile vidro t1 revela">
+          <svg class="tile__icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v7a2.5 2.5 0 0 1-2.5 2.5H10l-4 3.5V16h.5A2.5 2.5 0 0 1 4 13.5z"/><path d="m12 7.2.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg>
+          <p class="tile__frase ti">Atendimento, vendas, backoffice e operações.</p>
+          <h3>Agentes de IA</h3>
+          <p>Agentes autônomos que executam tarefas de ponta a ponta.</p>
+          <p class="tile__tags">LLMs · Tool use · MCP</p>
+        </article>
+        <article class="tile vidro t2 revela">
+          <svg class="tile__icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h7l4 4v13H7z"/><path d="M14 3.5v4h4"/><path d="M9.5 12h6M9.5 15h6M9.5 18h3.5"/></svg>
+          <p class="tile__num">02</p>
+          <h3>RAG &amp; Conhecimento</h3>
+          <p>Sua base de documentos vira um cérebro consultável, com respostas citando a fonte e zero alucinação tolerada.</p>
+          <p class="tile__tags">Embeddings · Vector DB · Evals</p>
+        </article>
+        <article class="tile vidro t3 revela">
+          <svg class="tile__icone" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="6" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="19" cy="12" r="2"/><path d="M7 6h3.5a3 3 0 0 1 3 3 3 3 0 0 0 3 3H17M7 18h3.5a3 3 0 0 0 3-3 3 3 0 0 1 3-3"/></svg>
+          <p class="tile__num">03</p>
+          <h3>Automação Inteligente</h3>
+          <p>Fluxos que leem, decidem e agem. Processos manuais de horas viram segundos.</p>
+          <p class="tile__tags">Workflows · Integrações · APIs</p>
+        </article>
+        <article class="tile vidro t4 revela">
+          <svg class="tile__icone" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.5 8.5 4.5-8.5 4.5L3.5 8z"/><path d="m3.5 12 8.5 4.5 8.5-4.5"/><path d="m3.5 16 8.5 4.5 8.5-4.5"/></svg>
+          <p class="tile__frase ti">Do protótipo ao SaaS em produção.</p>
+          <h3>Produtos com IA</h3>
+          <p>Arquitetura, front, back, infraestrutura e observabilidade.</p>
+          <p class="tile__tags">Next.js · Node · Cloud</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="secao processo" id="como" aria-labelledby="t-como">
+    <div class="luz luz--prata" aria-hidden="true"></div>
+    <div class="wrap">
+      <h2 class="secao__titulo revela" id="t-como">Como começa.</h2>
+      <ol class="passos">
+        <li class="passo vidro revela"><span class="passo__n">1</span><h3>Conversa</h3><p>Você me conta o problema pelo WhatsApp. Sem formulário.</p></li>
+        <li class="passo vidro revela"><span class="passo__n">2</span><h3>Proposta</h3><p>Eu desenho a solução e te mando escopo, prazo e valor por escrito.</p></li>
+        <li class="passo vidro revela"><span class="passo__n">3</span><h3>Produção</h3><p>Construo, coloco no ar e acompanho os números com você.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="secao sobre" id="sobre" aria-labelledby="t-sobre">
+    <div class="wrap sobre__grade">
+      <figure class="foto revela"><img src="portfolio-v3/junior-teatro.webp" width="900" height="1125" alt="Junior Pescador sorrindo, de camisa preta, sentado numa plateia de teatro" loading="lazy"></figure>
+      <div>
+        <h2 class="secao__titulo revela" id="t-sobre">Quem constrói.</h2>
+        <p class="sobre__bio revela">Sou <strong>Junior Pescador</strong>, engenheiro de IA e desenvolvedor de software. Fui de desenvolvedor a tech lead no <strong>Inmap Fiberdocs</strong>, da IXC Soft, 3× campeão na pesquisa Marcas de Destaque da RTI. Hoje crio soluções com IA para empresas como cofundador da <strong>Presenza Soluções</strong> e sócio proprietário da <a class="link-texto" href="https://site-production-2850.up.railway.app/">Pescador de Soluções</a>.</p>
+        <div class="ficha vidro revela">
+          <p class="ficha__titulo">Ficha técnica</p>
+          <dl>
+            <div><dt>Linguagens</dt><dd>TypeScript · Python</dd></div>
+            <div><dt>IA</dt><dd>OpenAI · Anthropic · LangGraph</dd></div>
+            <div><dt>Dados</dt><dd>PostgreSQL · pgvector · Redis</dd></div>
+            <div><dt>Web e apps</dt><dd>Next.js · React · Node.js · Three.js</dd></div>
+            <div><dt>Infra</dt><dd>Docker · AWS · Railway</dd></div>
+          </dl>
+        </div>
+        <p class="redes revela"><a class="link-seta" href="https://github.com/JuniorPescador">GitHub<svg class="seta" aria-hidden="true"><use href="#seta"/></svg></a><a class="link-seta" href="https://www.linkedin.com/in/junior-pescador-171764133">LinkedIn<svg class="seta" aria-hidden="true"><use href="#seta"/></svg></a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="secao" aria-labelledby="t-faq">
+    <div class="wrap faq">
+      <h2 class="secao__titulo revela" id="t-faq">Perguntas frequentes.</h2>
+      <div class="faq__lista">
+        <details><summary>Quem é Junior Pescador?</summary><p>Junior Pescador é engenheiro de IA e desenvolvedor de software com 6 anos de experiência. Foi de desenvolvedor a tech lead no Inmap Fiberdocs, da IXC Soft, e hoje cria soluções com IA para empresas.</p></details>
+        <details><summary>Que tipo de solução com IA você desenvolve?</summary><p>Agentes de IA que executam tarefas de ponta a ponta, RAG (busca em documentos com citação da fonte), automações inteligentes de processos e produtos SaaS com IA, do protótipo à produção.</p></details>
+        <details><summary>Você cria agentes de IA para WhatsApp?</summary><p>Sim. O projeto Agentes, em produção, vende funcionários de IA que trabalham pelo WhatsApp, com número próprio por agente, cobrança, painel e custo medido por ação.</p></details>
+        <details><summary>Quanto custa um projeto?</summary><p>Depende do problema e do tamanho da solução. Depois da primeira conversa você recebe escopo, prazo e valor por escrito.</p></details>
+        <details><summary>Quais projetos você já entregou?</summary><p>Entre os principais: Inmap Fiberdocs (documentação de redes de fibra óptica, 3× campeão na pesquisa Marcas de Destaque da RTI), Agentes (funcionários de IA no WhatsApp), Trecho (gestão de frotas de caminhões), Jornal IA (curadoria diária de notícias com LLM) e um MES para a indústria do aço.</p></details>
+        <details><summary>Com quais tecnologias você trabalha?</summary><p>TypeScript, Python, Next.js, React, Node.js, modelos da OpenAI e da Anthropic, LangGraph, PostgreSQL com pgvector, Redis, Docker, AWS e Railway.</p></details>
+        <details><summary>Como contratar ou falar com você?</summary><p>Pelo WhatsApp (54) 99955-0395 ou pelo e-mail ltdapescador@gmail.com.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="secao final" id="contato" aria-labelledby="t-final">
+    <div class="luz luz--azul" aria-hidden="true"></div><div class="luz luz--violeta" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="final__painel vidro revela">
+        <h2 id="t-final">Tem um processo que devia ser automático?</h2>
+        <p>Me conta pelo WhatsApp. A gente descobre juntos onde a IA resolve.</p>
+        <div class="final__acao">
+          <a class="botao" href="https://wa.me/5554999550395?text=Oi%20Junior!%20Vi%20seu%20portf%C3%B3lio%20e%20quero%20conversar%20sobre%20um%20projeto.">Conversar no WhatsApp</a>
+          <p class="final__email">ou escreva para <a href="mailto:ltdapescador@gmail.com">ltdapescador@gmail.com</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="rodape">
+  <div class="wrap">
+    <p>© 2026 Junior Pescador · Engenheiro de IA · Brasil</p>
+    <nav aria-label="Redes"><a href="https://github.com/JuniorPescador">GitHub</a><a href="https://www.linkedin.com/in/junior-pescador-171764133">LinkedIn</a><a href="mailto:ltdapescador@gmail.com">E-mail</a></nav>
+  </div>
+</footer>
+
+<div class="proto vidro" role="group" aria-label="Controles do protótipo">
+  <b>Protótipo v3</b> Topo
+  <button type="button" data-v="a">A</button><button type="button" data-v="b">B</button><button type="button" data-v="c">C</button>
+  <i></i><button type="button" data-t="sem-vidro">Vidro</button><button type="button" data-t="sem-mov">Movimento</button>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var doc = document, raiz = doc.documentElement, q = new URLSearchParams(location.search);
+  if (q.has('limpo')) raiz.classList.add('limpo');
+  if (q.has('semvidro')) raiz.classList.add('sem-vidro');
+  if (q.has('semmov')) raiz.classList.add('sem-mov');
+  var menos = (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) || raiz.classList.contains('sem-mov');
+
+  // --- as 3 versões do topo (prompt 2) ---
+  var V = {
+    a: { h1: 'Sistemas com IA <span class="ti">que trabalham pela sua empresa.</span>',
+         sub: 'Agentes, automações e produtos com IA, do desenho ao deploy. Processos manuais de horas viram segundos.',
+         cta: 'Conversar no WhatsApp', sec: 'Ver projetos' },
+    b: { h1: 'IA em produção. <span class="ti">Não em apresentação.</span>',
+         sub: 'Agentes no WhatsApp, sistema de fábrica, gestão de frotas: soluções com IA rodando todos os dias, do desenho ao deploy.',
+         cta: 'Quero uma solução assim', sec: 'Ver o que está no ar' },
+    c: { h1: 'Menos trabalho manual. <span class="ti">Mais empresa.</span>',
+         sub: 'Agentes de IA e automações que atendem, organizam e preenchem sistemas por você, pelo WhatsApp que seu time já usa.',
+         cta: 'Contar meu problema', sec: 'Ver projetos' }
+  };
+  function versao(k) {
+    if (!V[k]) k = 'a';
+    doc.querySelector('[data-ab="h1"]').innerHTML = V[k].h1;
+    doc.querySelector('[data-ab="sub"]').textContent = V[k].sub;
+    doc.querySelector('[data-ab="cta"]').textContent = V[k].cta;
+    doc.querySelector('[data-ab="sec"]').textContent = V[k].sec;
+    [].forEach.call(doc.querySelectorAll('.proto [data-v]'), function (b) { b.setAttribute('aria-pressed', String(b.dataset.v === k)); });
+  }
+  versao(q.get('v') || 'a');
+  [].forEach.call(doc.querySelectorAll('.proto [data-v]'), function (b) { b.addEventListener('click', function () { versao(b.dataset.v); }); });
+  [].forEach.call(doc.querySelectorAll('.proto [data-t]'), function (b) {
+    var sync = function () { b.setAttribute('aria-pressed', String(!raiz.classList.contains(b.dataset.t))); };
+    sync(); b.addEventListener('click', function () { raiz.classList.toggle(b.dataset.t); sync(); });
+  });
+
+  // --- entrada do topo, à prova de falha ---
+  var alvos = [].slice.call(doc.querySelectorAll('.anim'));
+  if (!menos && 'IntersectionObserver' in window && doc.visibilityState !== 'hidden' && alvos.length) {
+    raiz.classList.add('anima');
+    var revelarTudo = function () { alvos.forEach(function (el) { el.classList.add('ok'); }); };
+    requestAnimationFrame(function () { requestAnimationFrame(revelarTudo); });
+    setTimeout(revelarTudo, 2500);                                         // rede 1
+    setTimeout(function () { raiz.classList.remove('anima'); }, 5000);     // rede 2
+    doc.addEventListener('visibilitychange', function () { if (doc.visibilityState === 'hidden') raiz.classList.remove('anima'); });
+  }
+
+  // --- manifesto acende palavra por palavra com a rolagem (sem JS: tudo aceso) ---
+  var m = doc.querySelector('[data-acende]');
+  if (m && !menos) {
+    var palavras = m.textContent.trim().split(/\s+/);
+    m.innerHTML = palavras.map(function (w) { return '<span class="w">' + w + '</span>'; }).join(' ');
+    var ws = [].slice.call(m.querySelectorAll('.w'));
+    m.closest('.manifesto').classList.add('acende');
+    var pendente = false;
+    var pinta = function () {
+      pendente = false;
+      var r = m.getBoundingClientRect(), vh = innerHeight;
+      var p = Math.min(1, Math.max(0, (vh * 0.85 - r.top) / (r.height + vh * 0.35)));
+      var n = Math.round(p * ws.length);
+      ws.forEach(function (w, i) { w.classList.toggle('on', i < n); });
+    };
+    addEventListener('scroll', function () { if (!pendente) { pendente = true; requestAnimationFrame(pinta); } }, { passive: true });
+    addEventListener('resize', pinta, { passive: true });
+    pinta();
+  }
+
+  // --- galeria: pontos e setas ---
+  var g = doc.getElementById('galeria');
+  var cartoes = [].slice.call(g.querySelectorAll('.cartao'));
+  var pontos = doc.querySelector('.pontos');
+  cartoes.forEach(function (c, i) {
+    var b = doc.createElement('button');
+    b.type = 'button'; b.setAttribute('aria-label', 'Projeto ' + (i + 1) + ': ' + c.querySelector('h3').textContent);
+    b.addEventListener('click', function () { vai(i); });
+    pontos.appendChild(b);
+  });
+  var bolinhas = [].slice.call(pontos.children);
+  var atual = 0;
+  function passo() { return cartoes[1] ? cartoes[1].offsetLeft - cartoes[0].offsetLeft : g.clientWidth; }
+  function vai(i) { g.scrollTo({ left: Math.max(0, i) * passo(), behavior: menos ? 'auto' : 'smooth' }); }
+  function marca() {
+    atual = Math.round(g.scrollLeft / passo());
+    var fim = g.scrollLeft + g.clientWidth >= g.scrollWidth - 4;
+    if (fim) atual = cartoes.length - 1;
+    bolinhas.forEach(function (b, i) { b.setAttribute('aria-current', String(i === atual)); });
+    doc.querySelector('[data-dir="-1"]').disabled = g.scrollLeft < 4;
+    doc.querySelector('[data-dir="1"]').disabled = fim;
+  }
+  [].forEach.call(doc.querySelectorAll('[data-dir]'), function (b) {
+    b.addEventListener('click', function () { vai(atual + Number(b.dataset.dir)); });
+  });
+  var agendado = false;
+  g.addEventListener('scroll', function () { if (!agendado) { agendado = true; requestAnimationFrame(function () { marca(); agendado = false; }); } }, { passive: true });
+  addEventListener('resize', marca, { passive: true });
+  marca();
+})();
+</script>
+</body>
+</html>

@@ -1,17 +1,13 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
+import { Inter } from "next/font/google";
 import { site } from "@/content/site";
+import { motionBoot } from "@/lib/motion";
 import { siteUrl } from "@/lib/seo";
 import "./globals.css";
 
-const geist = Geist({ subsets: ["latin"], variable: "--font-geist" });
-const geistMono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono" });
-const instrument = Instrument_Serif({
-  subsets: ["latin"],
-  weight: "400",
-  style: ["normal", "italic"],
-  variable: "--font-instrument",
-});
+// Apple devices render the system font (SF Pro) first; Inter is the web font for everyone else.
+// Not preloaded: on iPhone and Mac it is never used, so it should never be downloaded.
+const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap", preload: false });
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -41,13 +37,19 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#050507",
+  themeColor: "#000000",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="pt-BR" className={`${geist.variable} ${geistMono.variable} ${instrument.variable}`}>
-      <body className="font-sans">{children}</body>
+    // The motion boot script adds classes to <html> before hydration.
+    <html lang="pt-BR" className={inter.variable} suppressHydrationWarning>
+      <body>
+        {/* A plain inline script, first thing in <body>: it must run before the hero is painted.
+            (next/script beforeInteractive is queued until Next's runtime loads, which is after paint.) */}
+        <script id="anima" dangerouslySetInnerHTML={{ __html: motionBoot }} />
+        {children}
+      </body>
     </html>
   );
 }
