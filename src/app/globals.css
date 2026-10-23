@@ -887,6 +887,7 @@ main,
 .link-texto {
   color: var(--azul);
   font-weight: 500;
+  padding-block: 12px; /* 44 px touch target without changing the line */
 }
 .link-texto:hover {
   text-decoration: underline;
@@ -1017,7 +1018,7 @@ main,
 .final__email a {
   color: var(--azul);
   display: inline-block;
-  padding: 10px 0;
+  padding: 12px 0;
 }
 .final__email a:hover {
   text-decoration: underline;
@@ -1064,7 +1065,9 @@ html.anima .anim {
     opacity 0.9s var(--ease),
     transform 0.9s var(--ease);
 }
+/* the devices hold the LCP image: they rise without fading, or the LCP would wait for the whole transition */
 html.anima .anim--surge {
+  opacity: 1;
   transform: translateY(36px) scale(0.965);
   transition-duration: 1.3s;
 }
