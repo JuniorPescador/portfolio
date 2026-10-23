@@ -162,6 +162,7 @@ export const site = {
       metric: "3× campeão · Marcas de Destaque RTI",
       hue: 210,
       url: "https://wiki-erp.ixcsoft.com.br/documentacao/menu-sistema/inmap/fiberdocs/introducao-ao-fiberdocs",
+      linkLabel: "Documentação",
     },
     {
       title: "Agentes",
@@ -214,6 +215,8 @@ export const site = {
     hue: number;
     image: string;
     url?: string;
+    /** Label of the card link; "Visitar" when absent. */
+    linkLabel?: string;
     media: { kind: "phone" | "laptop" | "monitor" | "cover"; src: string; width: number; height: number; alt: string };
   }[],
 

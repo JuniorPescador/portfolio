@@ -497,6 +497,208 @@ main,
   }
 }
 
+/* ---------- sections ---------- */
+.secao {
+  position: relative;
+  isolation: isolate;
+  padding: clamp(96px, 12vw, 168px) 0 0;
+}
+.secao__titulo {
+  font-size: clamp(32px, 5.2vw, 64px);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 1.06;
+  max-width: 16ch;
+}
+.secao__intro {
+  margin-top: 16px;
+  max-width: 36em;
+  font-size: clamp(17px, 1.6vw, 21px);
+  line-height: 1.42;
+  color: var(--text-2);
+}
+
+/* projects gallery: a native scroll-snap track */
+.galeria {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+  padding: 44px max(16px, calc((100% - 1120px) / 2)) 4px;
+  scroll-padding-inline: max(16px, calc((100% - 1120px) / 2));
+}
+.galeria::-webkit-scrollbar {
+  display: none;
+}
+@media (min-width: 768px) {
+  .galeria {
+    padding-inline: max(40px, calc((100% - 1120px) / 2));
+    scroll-padding-inline: max(40px, calc((100% - 1120px) / 2));
+  }
+}
+.cartao {
+  --h: 220;
+  position: relative;
+  isolation: isolate;
+  flex: 0 0 min(86vw, 720px);
+  height: clamp(560px, 62vw, 640px);
+  scroll-snap-align: start;
+  border-radius: 28px;
+  overflow: hidden;
+  background: #0b0b0d;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.08);
+}
+.cartao__luz {
+  position: absolute;
+  inset: -25% -15% auto;
+  height: 85%;
+  z-index: -1;
+  background: radial-gradient(closest-side, hsl(var(--h) 85% 58% / 0.42), transparent);
+}
+.cartao__midia {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  padding-top: 36px;
+}
+.cartao__midia .celular {
+  width: min(58%, 300px);
+  align-self: flex-start;
+}
+.cartao__midia .laptop {
+  width: 88%;
+  margin-top: 4px;
+}
+.cartao__midia .laptop__base {
+  width: 112%;
+  margin-left: -6%;
+}
+.monitor {
+  width: 84%;
+  align-self: flex-start;
+  border-radius: 16px;
+  padding: 1.2%;
+  background: #0b0b0c;
+  box-shadow:
+    inset 0 0 0 1px rgb(255 255 255 / 0.14),
+    0 40px 90px rgb(0 0 0 / 0.65);
+}
+.monitor img {
+  border-radius: 8px;
+  width: 100%;
+  height: auto;
+}
+.cartao__midia .capa {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 30%;
+}
+.cartao__midia img {
+  transition: scale 1s var(--ease);
+}
+@media (hover: hover) {
+  .cartao:hover .cartao__midia img {
+    scale: 1.02;
+  }
+}
+.cartao__texto {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  border-radius: 22px;
+  padding: 20px 22px 16px;
+}
+.cartao__cat {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-2);
+  letter-spacing: -0.005em;
+}
+.cartao h3 {
+  font-size: clamp(24px, 2.6vw, 30px);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+  margin-top: 4px;
+}
+.cartao__desc {
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--text-2);
+  margin-top: 8px;
+  max-width: 46em;
+}
+.cartao__rodape {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 10px;
+  flex-wrap: wrap;
+}
+.cartao__metrica {
+  font-size: 14px;
+  font-weight: 600;
+}
+.cartao .link-seta {
+  font-size: 15px;
+}
+.galeria__controles {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 14px;
+  margin-top: 20px;
+}
+.pontos {
+  display: flex;
+  margin-right: auto;
+  margin-left: -7px;
+}
+.pontos button {
+  height: 44px;
+  padding: 0 7px;
+  display: grid;
+  place-items: center;
+}
+.pontos button::before {
+  content: "";
+  display: block;
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: #48484a;
+  transition:
+    background-color 0.3s,
+    width 0.4s var(--ease);
+}
+.pontos button[aria-current="true"]::before {
+  background: var(--text);
+  width: 28px;
+}
+.circulo {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+}
+.circulo .seta {
+  width: 10px;
+  height: 16px;
+}
+.circulo:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
 /* ---------- motion ----------
    1. Hero entrance: hidden only under html.anima (set by the boot script in <head>), played by html.vai.
    2. Reveal on scroll: scroll-driven animation (view()), only where supported. Position decides the
