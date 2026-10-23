@@ -23,9 +23,9 @@ export const site = {
   },
   available: true,
 
-  /** Companies named in "Quem constrói". The link shows the name; swap `url` when the custom domain is live. */
+  /** Companies named in "Quem constrói". The link shows the name; swap Pescador's `url` when its custom domain is live. */
   companies: {
-    presenza: { name: "Presenza Soluções" },
+    presenza: { name: "Presenza Soluções", url: "https://presenzasolucoes.com/" },
     pescador: { name: "Pescador de Soluções", url: "https://site-production-2850.up.railway.app/" },
   },
 

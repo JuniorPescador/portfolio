@@ -3,8 +3,8 @@ import { site } from "@/content/site";
 import { Chevron } from "./Icons";
 
 function Company({ id }: { id: keyof typeof site.companies }) {
-  const c = site.companies[id];
-  return "url" in c ? (
+  const c: { name: string; url?: string } = site.companies[id];
+  return c.url ? (
     <a className="link-texto" href={c.url} target="_blank" rel="noopener">
       {c.name}
     </a>
