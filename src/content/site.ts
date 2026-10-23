@@ -49,7 +49,7 @@ export const site = {
   seo: {
     title: "Junior Pescador — Engenheiro de IA | Agentes e automação com IA para empresas",
     description:
-      "Junior Pescador é engenheiro de IA com 6 anos de experiência. Desenvolve agentes de IA, RAG, automações e produtos com IA em produção para empresas no Brasil.",
+      "Junior Pescador é engenheiro de IA. Desenvolve agentes de IA, RAG, automações e produtos com IA em produção para empresas no Brasil.",
     keywords: [
       "engenheiro de IA",
       "desenvolvedor de IA",
@@ -251,7 +251,7 @@ export const site = {
   faq: [
     {
       q: "Quem é Junior Pescador?",
-      a: "Junior Pescador é engenheiro de IA e desenvolvedor de software com 6 anos de experiência. Foi de desenvolvedor a tech lead no Inmap Fiberdocs, da IXC Soft, e hoje cria soluções com IA para empresas.",
+      a: "Junior Pescador é engenheiro de IA e desenvolvedor de software. Foi de desenvolvedor a tech lead no Inmap Fiberdocs, da IXC Soft, e hoje cria soluções com IA para empresas.",
     },
     {
       q: "Que tipo de solução com IA você desenvolve?",
