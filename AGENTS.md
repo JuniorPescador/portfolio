@@ -7,3 +7,8 @@ This version has breaking changes — APIs, conventions, and file structure may 
 This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
 
 <!-- END:nextjs-agent-rules -->
+
+## Gotchas
+
+- 2026-10-28 — **Merging to `main` does not publish.** The Railway service `portfolio` (project `portfolio`, workspace "Alana Fachini's Projects") is not linked to GitHub; v3 sat merged for 5 days while v1 stayed live. Publish from a clean worktree of `origin/main` with `railway up --ci -p 06dfdb1b-1ba7-444f-b09a-fbe611a2e83b -s 757aec29-b83a-4e97-9ce5-34541f1f04ac -e 6107a05c-0f9a-4f2e-a0bc-d692efb9ad2e`, only with the operator's ok. Proof: deployment `eb22386e` (2026-10-28) after `0441aeed` (2026-10-11).
+- 2026-10-28 — **A frozen animation clock keeps CSS fades at opacity 0 even after the hiding class is removed.** In a view that renders no frames, `document.timeline.currentTime` stays 0 and running transitions never end; every safety net must also `cancel()` them (`src/lib/motion.ts`). Proof: CDP `Animation.setPlaybackRate 0`, issue #12.
