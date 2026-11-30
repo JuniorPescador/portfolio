@@ -1,21 +1,26 @@
 import Image from "next/image";
+import { LoopVideo } from "./LoopVideo";
 
-type Shot = { src: string; width: number; height: number; alt: string };
+type Shot = { src: string; width: number; height: number; alt: string; video?: string };
 
-/** A generic laptop frame around a real screen capture. */
+/** A generic laptop frame around a real screen capture, or a muted loop of the product in use (`shot.video`). */
 export function Laptop({ shot, sizes, eager = false }: { shot: Shot; sizes: string; eager?: boolean }) {
   return (
     <figure className="laptop">
       <div className="laptop__tela">
-        <Image
-          src={shot.src}
-          width={shot.width}
-          height={shot.height}
-          alt={shot.alt}
-          sizes={sizes}
-          loading={eager ? "eager" : "lazy"}
-          fetchPriority={eager ? "high" : undefined}
-        />
+        {shot.video ? (
+          <LoopVideo src={shot.video} poster={shot.src} width={shot.width} height={shot.height} label={shot.alt} />
+        ) : (
+          <Image
+            src={shot.src}
+            width={shot.width}
+            height={shot.height}
+            alt={shot.alt}
+            sizes={sizes}
+            loading={eager ? "eager" : "lazy"}
+            fetchPriority={eager ? "high" : undefined}
+          />
+        )}
       </div>
       <div className="laptop__base" aria-hidden="true" />
     </figure>

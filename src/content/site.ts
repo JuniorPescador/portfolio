@@ -76,7 +76,7 @@ export const site = {
       },
       b: {
         title: ["IA em produção.", "Não em apresentação."],
-        sub: "Agentes no WhatsApp, sistema de fábrica, gestão de frotas: soluções com IA rodando todos os dias, do desenho ao deploy.",
+        sub: "Prospecção com IA, atendimento no WhatsApp, sistema de fábrica: soluções com IA rodando todos os dias, do desenho ao deploy.",
         cta: "Quero uma solução assim",
         secondary: "Ver o que está no ar",
       },
@@ -88,12 +88,12 @@ export const site = {
       },
     },
     devices: {
-      laptop: { src: "/work/telas/agentes-desktop.webp", width: 1760, height: 1100, alt: "Agentes, funcionários de IA no WhatsApp, aberto no computador" },
-      phone: { src: "/work/telas/trecho-celular.webp", width: 780, height: 1688, alt: "Trecho, gestão de frotas, aberto no celular" },
+      laptop: { src: "/work/telas/cacador-desktop.webp", width: 1760, height: 1100, alt: "Funil de vendas do Caçador de Leads aberto no computador, com empresas fictícias" },
+      phone: { src: "/work/telas/cacador-celular.webp", width: 780, height: 1688, alt: "Tela Hoje do Caçador de Leads aberta no celular, com empresas fictícias" },
     },
     chips: [
-      { title: "Agentes", text: "em produção", live: true },
-      { title: "Trecho", text: "web + app do motorista", live: false },
+      { title: "Caçador de Leads", text: "em produção", live: true },
+      { title: "Nota da IA", text: "para cada empresa", live: false },
     ],
   },
 
@@ -149,7 +149,7 @@ export const site = {
   ],
 
   /** Gallery order on the page (approved in the prototype); JSON-LD keeps the array order. */
-  workOrder: ["Agentes", "MES", "Trecho", "Jornal IA", "Inmap Fiberdocs"],
+  workOrder: ["Caçador de Leads", "Atendimento com IA", "CRM de consórcio", "MES", "Inmap Fiberdocs"],
 
   work: [
     {
@@ -165,36 +165,43 @@ export const site = {
       linkLabel: "Documentação",
     },
     {
-      title: "Agentes",
-      media: { kind: "phone", src: "/work/telas/agentes-celular.webp", width: 780, height: 1688, alt: "Agentes aberto no celular" },
-      image: "/work/agentes.jpg",
-      category: "Funcionários de IA no WhatsApp",
+      title: "Caçador de Leads",
+      featured: true,
+      media: {
+        kind: "laptop",
+        src: "/work/cacador/cacador-poster.webp",
+        width: 1280,
+        height: 800,
+        alt: "Caçador de Leads em uso: a busca por clínicas odontológicas, as empresas com a nota da IA, o funil e a tela Hoje (empresas fictícias)",
+        video: "/work/cacador/cacador-loop.mp4",
+      },
+      image: "/work/cacador/cacador-poster.webp",
+      category: "Prospecção com IA",
       year: "2026",
-      desc: "SaaS que vende agentes de IA prontos para empresas. Cada agente roda sobre um núcleo comum: número próprio, cobrança, painel e custo medido por ação.",
+      desc: "Encontra empresas no Google Maps, no Instagram e no Facebook por segmento e cidade, dá uma nota com IA pelo que você vende e leva a venda num funil feito para o telefone e o WhatsApp.",
       metric: "Em produção",
-      hue: 265,
-      url: "https://agentes.presenzasolucoes.com",
+      hue: 200,
+      url: "https://cacadordeleads.com",
     },
     {
-      title: "Trecho",
-      media: { kind: "laptop", src: "/work/telas/trecho-desktop.webp", width: 1760, height: 1100, alt: "Trecho aberto no computador" },
-      image: "/work/trecho.jpg",
-      category: "Torre de controle para frotas",
+      title: "Atendimento com IA",
+      media: { kind: "phone", src: "/work/telas/whatsapp-celular.webp", width: 780, height: 1688, alt: "Exemplo de conversa no WhatsApp: o assistente de IA entende um áudio e marca o compromisso na agenda" },
+      image: "/work/telas/whatsapp-celular.webp",
+      category: "WhatsApp com IA",
       year: "2026",
-      desc: "Radar de fretes, alocação da frota, app do motorista com GPS e foto do canhoto, e lucro real por viagem para donos de caminhão.",
-      metric: "Web + app mobile",
-      hue: 30,
+      desc: "Atende pelo WhatsApp com a API oficial da Meta. A IA entende texto, áudio e foto e marca o compromisso no Google Agenda; a equipe assume a conversa, transfere e é avisada quando o cliente fica sem resposta.",
+      metric: "API oficial da Meta",
+      hue: 145,
     },
     {
-      title: "Jornal IA",
-      media: { kind: "phone", src: "/work/telas/jornal-celular.webp", width: 780, height: 1688, alt: "Jornal IA aberto no celular" },
-      image: "/work/jornal.jpg",
-      category: "Curadoria diária com LLM",
+      title: "CRM de consórcio",
+      media: { kind: "laptop", src: "/work/telas/crm-desktop.webp", width: 1760, height: 1100, alt: "Funil de vendas do CRM de consórcio com a empresa de exemplo (dados fictícios)" },
+      image: "/work/telas/crm-desktop.webp",
+      category: "Vendas para corretoras",
       year: "2026",
-      desc: "Lê ~30 fontes toda madrugada, filtra e monta a edição do dia com IA. O modelo só escolhe IDs, então não inventa links.",
-      metric: "Todo dia às 05:00",
-      hue: 160,
-      url: "https://jornal.presenzasolucoes.com/",
+      desc: "Funil, tela do dia, simulador, propostas e comissões num sistema multiempresa: cada corretora só enxerga os próprios dados, e o consultor, só os clientes dele.",
+      metric: "Multiempresa, web e celular",
+      hue: 220,
     },
     {
       title: "MES",
@@ -217,7 +224,10 @@ export const site = {
     url?: string;
     /** Label of the card link; "Visitar" when absent. */
     linkLabel?: string;
-    media: { kind: "phone" | "laptop" | "monitor" | "cover"; src: string; width: number; height: number; alt: string };
+    /** The highlighted project: first in the gallery, with the "Destaque" badge. */
+    featured?: boolean;
+    /** `video` (laptop only): a muted loop that plays on the screen; `src` is its poster. */
+    media: { kind: "phone" | "laptop" | "monitor" | "cover"; src: string; width: number; height: number; alt: string; video?: string };
   }[],
 
   techSheet,
@@ -259,7 +269,7 @@ export const site = {
     },
     {
       q: "Você cria agentes de IA para WhatsApp?",
-      a: "Sim. O projeto Agentes, em produção, vende funcionários de IA que trabalham pelo WhatsApp, com número próprio por agente, cobrança, painel e custo medido por ação.",
+      a: "Sim. Construo atendimento com IA no WhatsApp pela API oficial da Meta: a IA entende texto, áudio e foto, marca compromissos no Google Agenda e passa a conversa para a equipe quando é preciso.",
     },
     {
       q: "Quanto custa um projeto?",
@@ -267,7 +277,7 @@ export const site = {
     },
     {
       q: "Quais projetos você já entregou?",
-      a: "Entre os principais: Inmap Fiberdocs (documentação de redes de fibra óptica, 3× campeão na pesquisa Marcas de Destaque da RTI), Agentes (funcionários de IA no WhatsApp), Trecho (gestão de frotas de caminhões), Jornal IA (curadoria diária de notícias com LLM) e um MES para a indústria do aço.",
+      a: "Entre os principais: Caçador de Leads (encontra empresas, dá uma nota com IA e leva a venda num funil), atendimento com IA no WhatsApp, um CRM para corretoras de consórcio, um MES para a indústria do aço e o Inmap Fiberdocs (documentação de redes de fibra óptica, 3× campeão na pesquisa Marcas de Destaque da RTI).",
     },
     {
       q: "Com quais tecnologias você trabalha?",

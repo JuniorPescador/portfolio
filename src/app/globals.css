@@ -320,7 +320,9 @@ main,
     inset 0 0 0 1px rgb(255 255 255 / 0.14),
     0 50px 120px rgb(0 0 0 / 0.7);
 }
-.laptop__tela img {
+.laptop__tela img,
+.laptop__video {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -614,6 +616,25 @@ main,
   bottom: 12px;
   border-radius: 22px;
   padding: 20px 22px 16px;
+}
+.cartao--destaque {
+  box-shadow:
+    inset 0 0 0 1px hsl(var(--h) 90% 62% / 0.55),
+    0 0 0 1px hsl(var(--h) 90% 62% / 0.12),
+    0 30px 90px hsl(var(--h) 90% 45% / 0.22);
+}
+.cartao__selo {
+  display: inline-block;
+  /* the negative block margin keeps the badge from growing the category line (the card's text panel stays as tall as the others) */
+  margin: -2px 8px -2px 0;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: #fff;
+  background: hsl(var(--h) 80% 42%);
+  vertical-align: 1px;
 }
 .cartao__cat {
   font-size: 13px;
