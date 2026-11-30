@@ -1,7 +1,7 @@
 import { site } from "@/content/site";
 
-/** Public base URL. Set SITE_URL when the custom domain is live. */
-export const siteUrl = (process.env.SITE_URL ?? "https://portfolio-production-d345.up.railway.app").replace(/\/$/, "");
+/** Public base URL (custom domain, CNAME on Cloudflare → Railway). SITE_URL overrides it. */
+export const siteUrl = (process.env.SITE_URL ?? "https://junior.pescadordesolucoes.com").replace(/\/$/, "");
 
 const whatsappUrl = `https://wa.me/${site.whatsapp.number}`;
 
