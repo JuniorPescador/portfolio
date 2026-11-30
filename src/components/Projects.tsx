@@ -37,13 +37,14 @@ export function Projects() {
       </div>
       <div className="galeria" id="galeria" tabIndex={0} aria-label="Projetos, role para o lado">
         {projects.map((p) => (
-          <article key={p.title} className="cartao" style={{ "--h": p.hue } as CSSProperties}>
+          <article key={p.title} className={p.featured ? "cartao cartao--destaque" : "cartao"} style={{ "--h": p.hue } as CSSProperties}>
             <div className="cartao__luz" aria-hidden="true" />
             <div className="cartao__midia">
               <Media p={p} />
             </div>
             <div className="cartao__texto vidro vidro--denso">
               <p className="cartao__cat">
+                {p.featured && <span className="cartao__selo">Destaque</span>}
                 {p.category} · {p.year}
               </p>
               <h3>{p.title}</h3>
