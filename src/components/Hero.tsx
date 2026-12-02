@@ -1,10 +1,10 @@
-import { site } from "@/content/site";
+import type { Site } from "@/content/site";
 import { whatsappChatUrl } from "@/lib/seo";
 import { Laptop, Phone } from "./Device";
 import { Chevron } from "./Icons";
 
-export function Hero() {
-  const v = site.hero.variants[site.hero.active];
+export function Hero({ site }: { site: Site }) {
+  const v = site.hero;
   const { laptop, phone } = site.hero.devices;
 
   return (
@@ -18,7 +18,7 @@ export function Hero() {
         </h1>
         <p className="hero__sub anim d3">{v.sub}</p>
         <div className="hero__acao anim d4">
-          <a className="botao" href={whatsappChatUrl}>
+          <a className="botao" href={whatsappChatUrl(site)}>
             {v.cta}
           </a>
           <a className="botao-vidro vidro" href="#projetos">
@@ -42,7 +42,7 @@ export function Hero() {
         ))}
       </div>
 
-      <dl className="numeros vidro revela" aria-label="Em números">
+      <dl className="numeros vidro revela" aria-label={site.ui.numbers}>
         {site.stats.map((s) => (
           <div key={s.label}>
             <dt>{s.label}</dt>

@@ -9,23 +9,26 @@ import { Nav } from "@/components/Nav";
 import { Process } from "@/components/Process";
 import { Projects } from "@/components/Projects";
 import { Services } from "@/components/Services";
+import { sites } from "@/content/site";
+
+const site = sites.pt;
 
 export default function Home() {
   return (
     <>
-      <JsonLd />
-      <Nav />
+      <JsonLd site={site} />
+      <Nav site={site} />
       <main id="topo">
-        <Hero />
-        <Projects />
-        <Manifesto />
-        <Services />
-        <Process />
-        <About />
-        <Faq />
-        <FinalCta />
+        <Hero site={site} />
+        <Projects site={site} />
+        <Manifesto site={site} />
+        <Services site={site} />
+        <Process site={site} />
+        <About site={site} />
+        <Faq site={site} />
+        <FinalCta site={site} />
       </main>
-      <Footer />
+      <Footer site={site} />
     </>
   );
 }

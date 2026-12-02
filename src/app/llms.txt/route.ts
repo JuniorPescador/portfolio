@@ -1,7 +1,9 @@
-import { site } from "@/content/site";
+import { sites } from "@/content/site";
 import { aboutText, siteUrl } from "@/lib/seo";
 
 // Plain-text summary for LLM crawlers and answer engines (llmstxt.org).
+const site = sites.pt;
+
 export const dynamic = "force-static";
 
 export function GET() {
@@ -13,7 +15,7 @@ export function GET() {
     site.manifesto,
     "",
     "## Sobre",
-    aboutText,
+    aboutText(site),
     "",
     "## Serviços",
     ...site.services.map((s) => `- **${s.title}**: ${s.desc}`),

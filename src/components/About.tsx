@@ -1,9 +1,8 @@
 import Image from "next/image";
-import { site } from "@/content/site";
+import type { Site } from "@/content/site";
 import { Chevron } from "./Icons";
 
-function Company({ id }: { id: keyof typeof site.companies }) {
-  const c: { name: string; url?: string } = site.companies[id];
+function Company({ c }: { c: { name: string; url?: string } }) {
   return c.url ? (
     <a className="link-texto" href={c.url} target="_blank" rel="noopener">
       {c.name}
@@ -13,7 +12,7 @@ function Company({ id }: { id: keyof typeof site.companies }) {
   );
 }
 
-export function About() {
+export function About({ site }: { site: Site }) {
   const foto = site.photo;
 
   return (
@@ -33,12 +32,12 @@ export function About() {
               ) : "strong" in seg ? (
                 <strong key={i}>{seg.strong}</strong>
               ) : (
-                <Company key={i} id={seg.company} />
+                <Company key={i} c={site.companies[seg.company]} />
               ),
             )}
           </p>
           <div className="ficha vidro revela">
-            <p className="ficha__titulo">Ficha técnica</p>
+            <p className="ficha__titulo">{site.techSheetTitle}</p>
             <dl>
               {site.techSheet.map((g) => (
                 <div key={g.label}>

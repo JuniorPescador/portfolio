@@ -1,11 +1,9 @@
 import Image from "next/image";
 import type { CSSProperties } from "react";
-import { site } from "@/content/site";
+import type { Project, Site } from "@/content/site";
 import { Laptop, Phone } from "./Device";
 import { GalleryControls } from "./GalleryControls";
 import { Chevron } from "./Icons";
-
-type Project = (typeof site.work)[number];
 
 function Media({ p }: { p: Project }) {
   const m = p.media;
@@ -25,8 +23,8 @@ function Media({ p }: { p: Project }) {
   }
 }
 
-export function Projects() {
-  const projects = site.workOrder.flatMap((t) => site.work.filter((p) => p.title === t));
+export function Projects({ site }: { site: Site }) {
+  const projects = site.gallery;
 
   return (
     <section className="secao destaques" id="projetos" aria-labelledby="t-projetos">
@@ -35,16 +33,16 @@ export function Projects() {
           {site.sections.projects}
         </h2>
       </div>
-      <div className="galeria" id="galeria" tabIndex={0} aria-label="Projetos, role para o lado">
+      <div className="galeria" id="galeria" tabIndex={0} aria-label={site.ui.gallery}>
         {projects.map((p) => (
-          <article key={p.title} className={p.featured ? "cartao cartao--destaque" : "cartao"} style={{ "--h": p.hue } as CSSProperties}>
+          <article key={p.id} className={p.featured ? "cartao cartao--destaque" : "cartao"} style={{ "--h": p.hue } as CSSProperties}>
             <div className="cartao__luz" aria-hidden="true" />
             <div className="cartao__midia">
               <Media p={p} />
             </div>
             <div className="cartao__texto vidro vidro--denso">
               <p className="cartao__cat">
-                {p.featured && <span className="cartao__selo">Destaque</span>}
+                {p.featured && <span className="cartao__selo">{site.ui.featured}</span>}
                 {p.category} · {p.year}
               </p>
               <h3>{p.title}</h3>
@@ -53,7 +51,7 @@ export function Projects() {
                 <p className="cartao__metrica">{p.metric}</p>
                 {p.url && (
                   <a className="link-seta" href={p.url} target="_blank" rel="noopener">
-                    {p.linkLabel ?? "Visitar"}
+                    {p.linkLabel}
                     <Chevron />
                   </a>
                 )}
@@ -62,7 +60,7 @@ export function Projects() {
           </article>
         ))}
       </div>
-      <GalleryControls trackId="galeria" labels={projects.map((p) => p.title)} />
+      <GalleryControls trackId="galeria" labels={projects.map((p) => p.title)} words={site.ui} />
     </section>
   );
 }

@@ -1,9 +1,11 @@
 import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
-import { site } from "@/content/site";
+import { sites } from "@/content/site";
 import { motionBoot } from "@/lib/motion";
 import { siteUrl } from "@/lib/seo";
 import "./globals.css";
+
+const site = sites.pt;
 
 // Apple devices render the system font (SF Pro) first; Inter is the web font for everyone else.
 // Not preloaded: on iPhone and Mac it is never used, so it should never be downloaded.

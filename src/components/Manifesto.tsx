@@ -1,12 +1,12 @@
 import { Fragment } from "react";
-import { site } from "@/content/site";
+import type { Site } from "@/content/site";
 import { ManifestoLight } from "./ManifestoLight";
 
-export function Manifesto() {
+export function Manifesto({ site }: { site: Site }) {
   const words = site.manifesto.split(/\s+/);
 
   return (
-    <section className="manifesto" aria-label="Manifesto">
+    <section className="manifesto" aria-label={site.ui.manifesto}>
       <div className="wrap">
         <p id="manifesto">
           {words.map((w, i) => (
