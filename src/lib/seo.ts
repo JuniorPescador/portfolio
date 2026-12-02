@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import type { Site } from "@/content/site";
 
 /** Public base URL (custom domain, CNAME on Cloudflare → Railway). SITE_URL overrides it. */
@@ -9,6 +10,48 @@ export const aboutText = (site: Site) =>
 
 /** WhatsApp chat link with the greeting already typed. */
 export const whatsappChatUrl = (site: Site) => `${whatsappUrl(site)}?text=${encodeURIComponent(site.whatsapp.message)}`;
+
+/** The page of this language, absolute. Portuguese is the site root. */
+export const pageUrl = (site: Site) => (site.language.path === "/" ? siteUrl : `${siteUrl}${site.language.path}`);
+
+/** Change the number when the share images change: WhatsApp and LinkedIn cache them by address. */
+const OG_VERSION = 2;
+/** Share image (1200×630), one per language, in public/. */
+export const ogImagePath = (site: Site) => (site.locale === "pt" ? "/opengraph-image.jpg" : `/opengraph-image-${site.locale}.jpg`);
+
+export function buildMetadata(site: Site): Metadata {
+  const { title, description } = site.seo;
+  const path = site.language.path;
+  const image = { url: `${ogImagePath(site)}?v=${OG_VERSION}`, width: 1200, height: 630, type: "image/jpeg", alt: site.seo.ogAlt };
+
+  return {
+    metadataBase: new URL(siteUrl),
+    title: { default: title, template: `%s — ${site.name}` },
+    description,
+    keywords: [...site.seo.keywords],
+    authors: [{ name: site.name, url: siteUrl }],
+    creator: site.name,
+    alternates: { canonical: path },
+    robots: {
+      index: true,
+      follow: true,
+      googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 },
+    },
+    openGraph: {
+      title,
+      description,
+      url: path,
+      siteName: `${site.name} — ${site.role}`,
+      type: "profile",
+      firstName: site.firstName,
+      lastName: site.lastName,
+      locale: site.language.ogLocale,
+      images: [image],
+    },
+    twitter: { card: "summary_large_image", title, description, images: [image] },
+    other: { "llms-txt": `${siteUrl}/llms.txt` },
+  };
+}
 
 const whatsappUrl = (site: Site) => `https://wa.me/${site.whatsapp.number}`;
 

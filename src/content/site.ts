@@ -1,10 +1,10 @@
 // Puts together the site in each language: facts (same for all) + texts (one file per language).
 // Feeds every section, the SEO tags, JSON-LD and llms.txt.
-import { facts, languages, locales, type Locale, type Media, type TechGroup, type WorkId } from "./facts";
+import { en } from "./en";
+import { es } from "./es";
+import { facts, languages, type Locale, type Media, type TechGroup, type WorkId } from "./facts";
 import { pt } from "./pt";
 import type { Texts } from "./texts";
-
-const texts = { pt } as Record<Locale, Texts>;
 
 export type Project = {
   id: WorkId;
@@ -72,6 +72,8 @@ function buildSite(locale: Locale, t: Texts) {
 
 export type Site = ReturnType<typeof buildSite>;
 
-export const sites = Object.fromEntries(
-  locales.filter((l) => texts[l]).map((l) => [l, buildSite(l, texts[l])]),
-) as Record<Locale, Site>;
+export const sites: Record<Locale, Site> = {
+  pt: buildSite("pt", pt),
+  en: buildSite("en", en),
+  es: buildSite("es", es),
+};
