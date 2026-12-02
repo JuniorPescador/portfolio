@@ -1,15 +1,19 @@
 import type { MetadataRoute } from "next";
-import { siteUrl } from "@/lib/seo";
+import { locales } from "@/content/facts";
+import { sites } from "@/content/site";
+import { alternateLanguages, llmsUrl, ogImagePath, pageUrl, siteUrl } from "@/lib/seo";
 
 export default function sitemap(): MetadataRoute.Sitemap {
+  const lastModified = new Date();
   return [
-    {
-      url: siteUrl,
-      lastModified: new Date(),
-      changeFrequency: "monthly",
+    ...locales.map((l) => ({
+      url: pageUrl(sites[l]),
+      lastModified,
+      changeFrequency: "monthly" as const,
       priority: 1,
-      images: [`${siteUrl}/opengraph-image.jpg`],
-    },
-    { url: `${siteUrl}/llms.txt`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.5 },
+      alternates: { languages: alternateLanguages },
+      images: [`${siteUrl}${ogImagePath(sites[l])}`],
+    })),
+    ...locales.map((l) => ({ url: llmsUrl(sites[l]), lastModified, changeFrequency: "monthly" as const, priority: 0.5 })),
   ];
 }

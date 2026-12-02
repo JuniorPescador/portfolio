@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { languages, locales } from "@/content/facts";
 import type { Site } from "@/content/site";
 
 /** Public base URL (custom domain, CNAME on Cloudflare → Railway). SITE_URL overrides it. */
@@ -12,7 +13,18 @@ export const aboutText = (site: Site) =>
 export const whatsappChatUrl = (site: Site) => `${whatsappUrl(site)}?text=${encodeURIComponent(site.whatsapp.message)}`;
 
 /** The page of this language, absolute. Portuguese is the site root. */
-export const pageUrl = (site: Site) => (site.language.path === "/" ? siteUrl : `${siteUrl}${site.language.path}`);
+export const pageUrl = (site: Site) => absolute(site.language.path);
+
+const absolute = (path: string) => (path === "/" ? siteUrl : `${siteUrl}${path}`);
+
+/** The llms.txt of this language, absolute. */
+export const llmsUrl = (site: Site) => `${pageUrl(site)}/llms.txt`;
+
+/** hreflang: the three versions of the page; someone who speaks none of the three gets English. */
+export const alternateLanguages: Record<string, string> = {
+  ...Object.fromEntries(locales.map((l) => [languages[l].htmlLang, absolute(languages[l].path)])),
+  "x-default": absolute(languages.en.path),
+};
 
 /** Change the number when the share images change: WhatsApp and LinkedIn cache them by address. */
 const OG_VERSION = 2;
@@ -21,7 +33,6 @@ export const ogImagePath = (site: Site) => (site.locale === "pt" ? "/opengraph-i
 
 export function buildMetadata(site: Site): Metadata {
   const { title, description } = site.seo;
-  const path = site.language.path;
   const image = { url: `${ogImagePath(site)}?v=${OG_VERSION}`, width: 1200, height: 630, type: "image/jpeg", alt: site.seo.ogAlt };
 
   return {
@@ -31,7 +42,7 @@ export function buildMetadata(site: Site): Metadata {
     keywords: [...site.seo.keywords],
     authors: [{ name: site.name, url: siteUrl }],
     creator: site.name,
-    alternates: { canonical: path },
+    alternates: { canonical: pageUrl(site), languages: alternateLanguages },
     robots: {
       index: true,
       follow: true,
@@ -40,16 +51,17 @@ export function buildMetadata(site: Site): Metadata {
     openGraph: {
       title,
       description,
-      url: path,
+      url: pageUrl(site),
       siteName: `${site.name} — ${site.role}`,
       type: "profile",
       firstName: site.firstName,
       lastName: site.lastName,
       locale: site.language.ogLocale,
+      alternateLocale: locales.filter((l) => l !== site.locale).map((l) => languages[l].ogLocale),
       images: [image],
     },
     twitter: { card: "summary_large_image", title, description, images: [image] },
-    other: { "llms-txt": `${siteUrl}/llms.txt` },
+    other: { "llms-txt": llmsUrl(site) },
   };
 }
 
@@ -57,6 +69,9 @@ const whatsappUrl = (site: Site) => `https://wa.me/${site.whatsapp.number}`;
 
 export function buildJsonLd(site: Site) {
   const personId = `${siteUrl}/#person`;
+  // Person, service and site are the same thing in every language; the project list and the FAQ belong to each page.
+  const pageId = site.locale === "pt" ? `${siteUrl}/` : pageUrl(site);
+  const country = { "@type": "Country", name: site.meta.country };
   const services = site.services.map((s) => ({
     "@type": "Offer",
     itemOffered: { "@type": "Service", name: s.title, description: s.desc },
@@ -74,10 +89,10 @@ export function buildJsonLd(site: Site) {
         jobTitle: site.role,
         description: site.seo.description,
         url: siteUrl,
-        image: `${siteUrl}/opengraph-image.jpg`,
+        image: `${siteUrl}${ogImagePath(site)}`,
         email: `mailto:${site.email}`,
         telephone: `+${site.whatsapp.number}`,
-        nationality: { "@type": "Country", name: site.meta.country },
+        nationality: country,
         sameAs: [...site.socials.map((s) => s.href), whatsappUrl(site)],
         worksFor: Object.values(site.companies).map((c) => ({
           "@type": "Organization",
@@ -91,7 +106,7 @@ export function buildJsonLd(site: Site) {
         hasOccupation: {
           "@type": "Occupation",
           name: site.role,
-          occupationLocation: { "@type": "Country", name: site.meta.country },
+          occupationLocation: country,
           skills: site.stack.join(", "),
         },
       },
@@ -101,9 +116,9 @@ export function buildJsonLd(site: Site) {
         name: `${site.name} — ${site.role}`,
         description: site.seo.description,
         url: siteUrl,
-        image: `${siteUrl}/opengraph-image.jpg`,
+        image: `${siteUrl}${ogImagePath(site)}`,
         founder: { "@id": personId },
-        areaServed: { "@type": "Country", name: site.meta.country },
+        areaServed: site.meta.worldwide ? [country, "Worldwide"] : country,
         email: site.email,
         telephone: `+${site.whatsapp.number}`,
         hasOfferCatalog: { "@type": "OfferCatalog", name: site.meta.serviceCatalog, itemListElement: services },
@@ -113,12 +128,12 @@ export function buildJsonLd(site: Site) {
         "@id": `${siteUrl}/#website`,
         url: siteUrl,
         name: `${site.name} — ${site.role}`,
-        inLanguage: site.language.htmlLang,
+        inLanguage: locales.map((l) => languages[l].htmlLang),
         author: { "@id": personId },
       },
       {
         "@type": "ItemList",
-        "@id": `${siteUrl}/#projects`,
+        "@id": `${pageId}#projects`,
         name: site.meta.selectedProjects,
         itemListElement: site.work.map((p, i) => ({
           "@type": "ListItem",
@@ -135,7 +150,8 @@ export function buildJsonLd(site: Site) {
       },
       {
         "@type": "FAQPage",
-        "@id": `${siteUrl}/#faq`,
+        "@id": `${pageId}#faq`,
+        inLanguage: site.language.htmlLang,
         mainEntity: site.faq.map((f) => ({
           "@type": "Question",
           name: f.q,
@@ -145,3 +161,45 @@ export function buildJsonLd(site: Site) {
     ],
   };
 }
+
+/** Plain-text summary for LLM crawlers and answer engines (llmstxt.org). */
+export function buildLlmsTxt(site: Site) {
+  const t = site.meta.llms;
+  return [
+    `# ${site.name} — ${site.role}`,
+    "",
+    `> ${site.seo.description}`,
+    "",
+    site.manifesto,
+    "",
+    `## ${t.about}`,
+    aboutText(site),
+    "",
+    `## ${t.services}`,
+    ...site.services.map((s) => `- **${s.title}**: ${s.desc}`),
+    "",
+    `## ${t.projects}`,
+    ...site.work.map((p) => `- **${p.title}** (${p.category}, ${p.year}): ${p.desc} — ${p.metric}.${p.url ? ` ${p.url}` : ""}`),
+    "",
+    `## ${t.numbers}`,
+    ...site.stats.map((s) => `- ${s.value}${s.suffix.replaceAll("\u00A0", " ")} ${s.label}`),
+    "",
+    `## ${t.technologies}`,
+    site.stack.join(", "),
+    "",
+    `## ${site.sections.faq.replace(/\.$/, "")}`,
+    ...site.faq.flatMap((f) => [`### ${f.q}`, f.a, ""]),
+    `## ${t.contact}`,
+    `- WhatsApp: ${whatsappUrl(site)}`,
+    `- ${site.ui.email}: ${site.email}`,
+    ...site.socials.map((s) => `- ${s.label}: ${s.href}`),
+    `- ${t.site}: ${pageUrl(site)}`,
+    "",
+    `## ${t.languages}`,
+    ...locales.map((l) => `- ${languages[l].name}: ${absolute(languages[l].path)} (${absolute(languages[l].path)}/llms.txt)`),
+    "",
+  ].join("\n");
+}
+
+export const llmsResponse = (site: Site) =>
+  new Response(buildLlmsTxt(site), { headers: { "Content-Type": "text/plain; charset=utf-8" } });
