@@ -3,8 +3,10 @@
 import { useEffect, useState } from "react";
 import { Chevron } from "./Icons";
 
+type Words = { goToProject: string; project: string; previousProject: string; nextProject: string };
+
 /** Dots and arrows for the projects gallery. The gallery itself is a native scroll-snap track (swipe works without JS). */
-export function GalleryControls({ trackId, labels }: { trackId: string; labels: string[] }) {
+export function GalleryControls({ trackId, labels, words }: { trackId: string; labels: string[]; words: Words }) {
   const [atual, setAtual] = useState(0);
   const [inicio, setInicio] = useState(true);
   const [fim, setFim] = useState(false);
@@ -48,15 +50,15 @@ export function GalleryControls({ trackId, labels }: { trackId: string; labels: 
 
   return (
     <div className="wrap galeria__controles">
-      <div className="pontos" role="group" aria-label="Ir para o projeto">
+      <div className="pontos" role="group" aria-label={words.goToProject}>
         {labels.map((l, i) => (
-          <button key={l} type="button" aria-label={`Projeto ${i + 1}: ${l}`} aria-current={i === atual} onClick={() => vai(i)} />
+          <button key={l} type="button" aria-label={`${words.project} ${i + 1}: ${l}`} aria-current={i === atual} onClick={() => vai(i)} />
         ))}
       </div>
-      <button className="circulo vidro" type="button" aria-label="Projeto anterior" disabled={inicio} onClick={() => vai(atual - 1)}>
+      <button className="circulo vidro" type="button" aria-label={words.previousProject} disabled={inicio} onClick={() => vai(atual - 1)}>
         <Chevron left />
       </button>
-      <button className="circulo vidro" type="button" aria-label="Próximo projeto" disabled={fim} onClick={() => vai(atual + 1)}>
+      <button className="circulo vidro" type="button" aria-label={words.nextProject} disabled={fim} onClick={() => vai(atual + 1)}>
         <Chevron />
       </button>
     </div>

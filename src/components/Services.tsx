@@ -1,7 +1,7 @@
-import { site } from "@/content/site";
+import type { Site } from "@/content/site";
 import { ServiceIcon } from "./Icons";
 
-export function Services() {
+export function Services({ site }: { site: Site }) {
   return (
     <section className="secao servicos" id="servicos" aria-labelledby="t-servicos">
       <div className="luz luz--azul" aria-hidden="true" />
@@ -15,9 +15,9 @@ export function Services() {
           {site.services.map((s, i) => (
             <article key={s.id} className={`tile vidro t${i + 1} revela`}>
               <ServiceIcon id={s.id} />
-              {"phrase" in s ? <p className="tile__frase ti">{s.phrase}</p> : <p className="tile__num">{s.id}</p>}
+              {s.phrase ? <p className="tile__frase ti">{s.phrase}</p> : <p className="tile__num">{s.id}</p>}
               <h3>{s.title}</h3>
-              <p>{"detail" in s ? s.detail : s.desc}</p>
+              <p>{s.detail ?? s.desc}</p>
               <p className="tile__tags">{s.tags.join(" · ")}</p>
             </article>
           ))}

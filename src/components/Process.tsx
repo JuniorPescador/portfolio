@@ -1,6 +1,6 @@
-import { site } from "@/content/site";
+import type { Site } from "@/content/site";
 
-export function Process() {
+export function Process({ site }: { site: Site }) {
   return (
     <section className="secao processo" id="como" aria-labelledby="t-como">
       <div className="luz luz--prata" aria-hidden="true" />

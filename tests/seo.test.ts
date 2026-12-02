@@ -2,12 +2,14 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import robots from "@/app/robots";
 import sitemap from "@/app/sitemap";
 import { GET as llmsTxt } from "@/app/llms.txt/route";
-import { site } from "@/content/site";
+import { sites } from "@/content/site";
 import { buildJsonLd, siteUrl } from "@/lib/seo";
+
+const site = sites.pt;
 
 type Node = Record<string, unknown>;
 
-const graph = () => buildJsonLd()["@graph"] as Node[];
+const graph = () => buildJsonLd(site)["@graph"] as Node[];
 const byType = (type: string) => graph().find((n) => n["@type"] === type) as Node;
 
 describe("siteUrl", () => {

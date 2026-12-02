@@ -1,0 +1,4 @@
+seo:
+  site: https://junior.pescadordesolucoes.com
+  rotas: [/, /en, /es]
+  nota: 90

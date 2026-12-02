@@ -1,6 +1,6 @@
-import { site } from "@/content/site";
+import type { Site } from "@/content/site";
 
-export function Faq() {
+export function Faq({ site }: { site: Site }) {
   return (
     <section className="secao" aria-labelledby="t-faq">
       <div className="wrap">
