@@ -124,6 +124,7 @@ export const es: Texts = {
       category: "WhatsApp con IA",
       desc: "Atiende por WhatsApp con la API oficial de Meta. La IA entiende texto, audio y foto y agenda la cita en Google Calendar; el equipo toma la conversación, la transfiere y recibe un aviso cuando el cliente queda sin respuesta.",
       metric: "API oficial de Meta",
+      shot: "/work/telas/whatsapp-celular-es.webp",
       alt: "Ejemplo de conversación en WhatsApp: el asistente de IA entiende un audio y agenda la cita en el calendario",
     },
     crm: {

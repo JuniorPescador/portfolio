@@ -8,7 +8,8 @@ type HeroVariant = { title: [string, string]; sub: string; cta: string; secondar
 /** Large tiles show `phrase` + `detail` (the on-screen split of `desc`); `desc` stays whole for SEO. */
 type ServiceText = { title: string; desc: string; phrase?: string; detail?: string; tags: string[] };
 
-export type WorkText = { title: string; category: string; desc: string; metric: string; alt: string; linkLabel?: string };
+/** `shot`: the project picture in this language, when there is one (otherwise the one in facts.ts). */
+export type WorkText = { title: string; category: string; desc: string; metric: string; alt: string; linkLabel?: string; shot?: string };
 
 type Four<T> = [T, T, T, T];
 

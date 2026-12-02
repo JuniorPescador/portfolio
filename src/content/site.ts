@@ -24,8 +24,16 @@ export type Project = {
 function buildSite(locale: Locale, t: Texts) {
   const project = (id: WorkId): Project => {
     const f = facts.work[id];
-    const { alt, linkLabel, ...text } = t.work[id];
-    return { id, ...f, ...text, featured: f.featured ?? false, linkLabel: linkLabel ?? t.ui.visit, media: { ...f.media, alt } };
+    const { alt, linkLabel, shot, ...text } = t.work[id];
+    return {
+      id,
+      ...f,
+      ...text,
+      image: shot ?? f.image,
+      featured: f.featured ?? false,
+      linkLabel: linkLabel ?? t.ui.visit,
+      media: { ...f.media, src: shot ?? f.media.src, alt },
+    };
   };
 
   return {

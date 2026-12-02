@@ -1,8 +1,9 @@
+import { existsSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import sitemap from "@/app/sitemap";
 import { languages, locales } from "@/content/facts";
 import { sites } from "@/content/site";
-import { buildJsonLd, buildLlmsTxt, buildMetadata, pageUrl } from "@/lib/seo";
+import { buildJsonLd, buildLlmsTxt, buildMetadata, ogImagePath, pageUrl } from "@/lib/seo";
 
 /** Every string of a value, with the path to it. */
 function strings(v: unknown, path = ""): [string, string][] {
@@ -120,5 +121,30 @@ describe("search engines and AI know the three versions", () => {
     for (const f of site.faq) expect(body).toContain(f.q);
     for (const url of [`${base}/llms.txt`, `${base}/en/llms.txt`, `${base}/es/llms.txt`]) expect(body).toContain(url);
     expect(buildMetadata(site).other).toEqual({ "llms-txt": locale === "pt" ? `${base}/llms.txt` : `${base}/${locale}/llms.txt` });
+  });
+});
+
+describe("images in each language", () => {
+  const file = (url: string) => new URL(`../public${url}`, import.meta.url);
+
+  /** Width and height from the JPEG header. */
+  function jpegSize(b: Buffer): [number, number] {
+    for (let i = 2; i < b.length; i += 2 + b.readUInt16BE(i + 2)) {
+      const m = b[i + 1]!;
+      if (m >= 0xc0 && m <= 0xcf && ![0xc4, 0xc8, 0xcc].includes(m)) return [b.readUInt16BE(i + 7), b.readUInt16BE(i + 5)];
+    }
+    throw new Error("not a JPEG");
+  }
+
+  it.each(locales)("the share image of %s is 1200×630", (locale) => {
+    expect(jpegSize(readFileSync(file(ogImagePath(sites[locale]))))).toEqual([1200, 630]);
+  });
+
+  it.each(locales)("the WhatsApp sample chat of %s is its own file", (locale) => {
+    const p = sites[locale].work.find((w) => w.id === "whatsapp")!;
+    const src = locale === "pt" ? "/work/telas/whatsapp-celular.webp" : `/work/telas/whatsapp-celular-${locale}.webp`;
+    expect(p.media.src).toBe(src);
+    expect(p.image).toBe(src);
+    expect(existsSync(file(src))).toBe(true);
   });
 });

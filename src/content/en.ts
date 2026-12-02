@@ -124,6 +124,7 @@ export const en: Texts = {
       category: "AI on WhatsApp",
       desc: "Answers on WhatsApp through Meta's official API. The AI understands text, voice messages and photos and books the appointment in Google Calendar; the team takes over the chat, transfers it and gets an alert when a customer is left without a reply.",
       metric: "Meta's official API",
+      shot: "/work/telas/whatsapp-celular-en.webp",
       alt: "Sample WhatsApp chat: the AI assistant understands a voice message and books the appointment in the calendar",
     },
     crm: {
