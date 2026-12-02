@@ -64,16 +64,21 @@ describe.each(["en", "es"] as const)("translation to %s", (locale) => {
     expect(sites[locale].faq.at(-1)!.a).toContain("+55 (54) 99955-0395");
   });
 
-  it("says where Junior works from and for whom", () => {
-    const worldwide = locale === "en" ? /companies worldwide/ : /empresas de todo el mundo/;
-    const bio = sites[locale].about.filter((x) => typeof x === "string").join("");
-    expect(bio).toMatch(worldwide);
-    expect(sites[locale].seo.description).toMatch(worldwide);
+});
+
+describe.each(locales)("what %s says in the search result and about where Junior works", (locale) => {
+  const site = sites[locale];
+
+  it("says it works with companies worldwide: search result, bio and contact answer", () => {
+    const worldwide = { pt: /empresas do mundo todo/, en: /companies worldwide/, es: /empresas de todo el mundo/ }[locale];
+    expect(site.about.filter((x) => typeof x === "string").join("")).toMatch(worldwide);
+    expect(site.seo.description).toMatch(worldwide);
+    expect(site.faq.at(-1)!.a).toMatch(worldwide);
   });
 
-  it("fits the search result: title up to 60 characters, description up to 160", () => {
-    expect(sites[locale].seo.title.length).toBeLessThanOrEqual(60);
-    expect(sites[locale].seo.description.length).toBeLessThanOrEqual(160);
+  it("fits: title up to 60 characters, description up to 160", () => {
+    expect(site.seo.title.length).toBeLessThanOrEqual(60);
+    expect(site.seo.description.length).toBeLessThanOrEqual(160);
   });
 });
 
@@ -107,11 +112,10 @@ describe("search engines and AI know the three versions", () => {
     expect(JSON.stringify(node("ItemList"))).toContain(site.work[0]!.desc);
   });
 
-  it("only promises to work worldwide where the page says so", () => {
-    const area = (l: "pt" | "en" | "es") => JSON.stringify((buildJsonLd(sites[l])["@graph"] as Record<string, unknown>[]).find((n) => n["@type"] === "ProfessionalService")!.areaServed);
-    expect(area("pt")).not.toContain("Worldwide");
-    expect(area("en")).toContain("Worldwide");
-    expect(area("es")).toContain("Worldwide");
+  it.each(locales)("the JSON-LD of %s serves Brazil and the world", (locale) => {
+    const graph = buildJsonLd(sites[locale])["@graph"] as Record<string, unknown>[];
+    const area = graph.find((n) => n["@type"] === "ProfessionalService")!.areaServed;
+    expect(area).toEqual([{ "@type": "Country", name: sites[locale].meta.country }, "Worldwide"]);
   });
 
   it.each(locales)("the llms.txt of %s is in its language and links the others", (locale) => {

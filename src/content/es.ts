@@ -220,7 +220,6 @@ export const es: Texts = {
 
   meta: {
     country: "Brasil",
-    worldwide: true,
     knowsAbout: [
       "Inteligencia artificial",
       "Agentes de IA",

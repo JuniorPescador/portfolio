@@ -57,7 +57,6 @@ export type Texts = {
   /** Words used only in JSON-LD and llms.txt. */
   meta: {
     country: string;
-    worldwide: boolean;
     knowsAbout: string[];
     serviceCatalog: string;
     selectedProjects: string;

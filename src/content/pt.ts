@@ -9,9 +9,9 @@ export const pt: Texts = {
   nav: { labels: ["Projetos", "Serviços", "Sobre", "Contato"], cta: "Conversar" },
 
   seo: {
-    title: "Junior Pescador — Engenheiro de IA | Agentes e automação com IA para empresas",
+    title: "Junior Pescador — Engenheiro de IA | Agentes e automação",
     description:
-      "Junior Pescador é engenheiro de IA. Desenvolve agentes de IA, RAG, automações e produtos com IA em produção para empresas no Brasil.",
+      "Engenheiro de IA no Brasil que atende empresas do mundo todo. Junior Pescador cria agentes de IA, RAG, automações e produtos com IA em produção.",
     keywords: [
       "engenheiro de IA",
       "desenvolvedor de IA",
@@ -159,7 +159,7 @@ export const pt: Texts = {
     { company: "presenza" },
     " e sócio proprietário da ",
     { company: "pescador" },
-    ".",
+    ". Trabalho do Brasil e atendo empresas do mundo todo.",
   ],
 
   finalCta: {
@@ -196,7 +196,7 @@ export const pt: Texts = {
     },
     {
       q: "Como contratar ou falar com você?",
-      a: "Pelo WhatsApp (54) 99955-0395 ou pelo e-mail ltdapescador@gmail.com.",
+      a: "Pelo WhatsApp (54) 99955-0395 ou pelo e-mail ltdapescador@gmail.com. Trabalho do Brasil e atendo empresas do mundo todo.",
     },
   ],
 
@@ -218,7 +218,6 @@ export const pt: Texts = {
 
   meta: {
     country: "Brasil",
-    worldwide: false,
     knowsAbout: [
       "Inteligência artificial",
       "Agentes de IA",

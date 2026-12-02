@@ -118,7 +118,7 @@ export function buildJsonLd(site: Site) {
         url: siteUrl,
         image: `${siteUrl}${ogImagePath(site)}`,
         founder: { "@id": personId },
-        areaServed: site.meta.worldwide ? [country, "Worldwide"] : country,
+        areaServed: [country, "Worldwide"],
         email: site.email,
         telephone: `+${site.whatsapp.number}`,
         hasOfferCatalog: { "@type": "OfferCatalog", name: site.meta.serviceCatalog, itemListElement: services },
