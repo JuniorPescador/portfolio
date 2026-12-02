@@ -1,5 +1,7 @@
+import { languages, locales } from "@/content/facts";
 import type { Site } from "@/content/site";
 import { whatsappChatUrl } from "@/lib/seo";
+import { LanguageMenu } from "./LanguageMenu";
 
 export function Nav({ site }: { site: Site }) {
   return (
@@ -14,9 +16,12 @@ export function Nav({ site }: { site: Site }) {
           </a>
         ))}
       </nav>
-      <a className="botao botao--peq" href={whatsappChatUrl(site)}>
-        {site.nav.cta}
-      </a>
+      <div className="nav__acoes">
+        <LanguageMenu label={site.ui.language} current={site.language} options={locales.map((l) => languages[l])} />
+        <a className="botao botao--peq" href={whatsappChatUrl(site)}>
+          {site.nav.cta}
+        </a>
+      </div>
     </header>
   );
 }

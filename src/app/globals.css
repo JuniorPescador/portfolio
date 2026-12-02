@@ -245,6 +245,93 @@ main,
   }
 }
 
+.nav__acoes {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+/* language picker. Below 360 px it lives only in the footer: the nav has no room for it. */
+.idioma {
+  position: relative;
+  display: none;
+}
+@media (min-width: 360px) {
+  .idioma {
+    display: block;
+  }
+}
+.idioma summary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 8px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-2);
+  cursor: pointer;
+  list-style: none;
+  transition: color 0.2s;
+}
+.idioma summary::-webkit-details-marker {
+  display: none;
+}
+.idioma summary:hover,
+.idioma[open] summary {
+  color: var(--text);
+}
+.idioma__seta {
+  width: 9px;
+  height: 6px;
+  flex: none;
+  transition: rotate 0.25s var(--ease);
+}
+.idioma[open] .idioma__seta {
+  rotate: 180deg;
+}
+/* solid, not glass: a blur inside the nav's own blur does not see the page behind it */
+.idioma ul {
+  position: absolute;
+  top: calc(100% + 12px);
+  right: 0;
+  min-width: 168px;
+  padding: 6px;
+  border-radius: 18px;
+  background: rgb(28 28 30);
+  box-shadow:
+    0 24px 60px rgb(0 0 0 / 0.55),
+    inset 0 0 0 1px rgb(255 255 255 / 0.14);
+}
+.idioma li a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 12px;
+  font-size: 15px;
+  color: var(--text-2);
+  transition: background-color 0.2s;
+}
+.idioma li a:hover {
+  background: rgb(255 255 255 / 0.08);
+  color: var(--text);
+}
+.idioma li a[aria-current] {
+  color: var(--text);
+  font-weight: 600;
+}
+.idioma li a[aria-current]::after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--azul);
+}
+
 /* ---------- hero ---------- */
 .hero {
   position: relative;
@@ -1062,7 +1149,12 @@ main,
 }
 .rodape nav {
   display: flex;
-  gap: 20px;
+  flex-wrap: wrap;
+  gap: 0 20px;
+}
+.rodape a[aria-current] {
+  color: var(--text);
+  font-weight: 600;
 }
 .rodape a {
   color: var(--text-2);
