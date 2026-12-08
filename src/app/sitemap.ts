@@ -3,6 +3,9 @@ import { locales } from "@/content/facts";
 import { sites } from "@/content/site";
 import { alternateLanguages, llmsUrl, ogImagePath, pageUrl, siteUrl } from "@/lib/seo";
 
+// Written to a file at build time (static export).
+export const dynamic = "force-static";
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = new Date();
   return [

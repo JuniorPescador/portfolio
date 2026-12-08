@@ -1,21 +1,14 @@
 import type { NextConfig } from "next";
 
-/** Railway's own address, still reachable: it sends everyone to the custom domain. */
-export const OLD_HOST = "portfolio-production-d345.up.railway.app";
-export const SITE_HOST = "junior.pescadordesolucoes.com";
-
+/**
+ * Static site: `next build` writes plain files to `out/`, served by Cloudflare Pages.
+ * No Next server runs, so no redirects, rewrites, headers or image optimization here
+ * (cache headers live in `public/_headers`; images in `public/` are already sized).
+ */
 const nextConfig: NextConfig = {
   reactStrictMode: true,
-  async redirects() {
-    return [
-      {
-        source: "/:path*",
-        has: [{ type: "host", value: OLD_HOST }],
-        destination: `https://${SITE_HOST}/:path*`,
-        permanent: true,
-      },
-    ];
-  },
+  output: "export",
+  images: { unoptimized: true },
 };
 
 export default nextConfig;

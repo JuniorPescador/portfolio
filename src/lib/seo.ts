@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { languages, locales } from "@/content/facts";
 import type { Site } from "@/content/site";
 
-/** Public base URL (custom domain, CNAME on Cloudflare → Railway). SITE_URL overrides it. */
+/** Public base URL (custom domain of the Cloudflare Pages project). SITE_URL overrides it. */
 export const siteUrl = (process.env.SITE_URL ?? "https://junior.pescadordesolucoes.com").replace(/\/$/, "");
 
 /** "Quem constrói" as plain text (llms.txt, JSON-LD). */

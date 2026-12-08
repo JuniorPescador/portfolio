@@ -1,6 +1,9 @@
 import type { MetadataRoute } from "next";
 import { siteUrl } from "@/lib/seo";
 
+// Written to a file at build time (static export).
+export const dynamic = "force-static";
+
 // Search engines and AI answer engines are explicitly welcome (GEO).
 const aiCrawlers = [
   "GPTBot",

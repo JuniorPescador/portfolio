@@ -1,6 +1,9 @@
 import type { MetadataRoute } from "next";
 import { sites } from "@/content/site";
 
+// Written to a file at build time (static export).
+export const dynamic = "force-static";
+
 const site = sites.pt;
 
 export default function manifest(): MetadataRoute.Manifest {
